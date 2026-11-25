@@ -1,0 +1,73 @@
+name: Demo bug report
+description: Report a reproducible storefront or demo-flow problem.
+title: "[BUG] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please test against the currently shared demo URL and report only reproducible issues.
+  - type: input
+    id: page
+    attributes:
+      label: Page or URL
+      description: Include the full route and query string.
+      placeholder: /shop?color=Black&size=30
+    validations:
+      required: true
+  - type: input
+    id: product
+    attributes:
+      label: Product or order ID
+      description: Add the ID if the issue affects a specific item.
+      placeholder: PROD11680058_LULU
+  - type: dropdown
+    id: viewport
+    attributes:
+      label: Device or viewport
+      options:
+        - Desktop 1440x900
+        - Mobile 390x844
+        - Tablet
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Paste screenshots, console errors, API responses, or a short recording.
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - P0 - Demo blocked
+        - P1 - Wrong data or broken purchase behavior
+        - P2 - Layout or interaction problem
+        - P3 - Cosmetic issue
+    validations:
+      required: true
