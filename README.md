@@ -62,23 +62,43 @@ request host, so the payment QR code also uses the tunnel address. Quick Tunnel 
 change after the tunnel restarts; they require internet access and are suitable for the course
 demonstration rather than permanent deployment.
 
-## Permanent hosted demo
+## Free hosted preview
 
-The repository includes `Dockerfile`, `.dockerignore` and `render.yaml` for a persistent Render web
-service. The service keeps the same `onrender.com` URL across deployments and mounts a 1 GB persistent
-disk at `/var/data` for the H2 database.
+The repository includes `Dockerfile`, `.dockerignore` and `render.yaml` for a free Render web service.
+The `onrender.com` URL remains stable across deployments, but a free instance sleeps after inactivity
+and its local H2 data resets after a restart or redeploy. This is sufficient for group review and a live
+presentation after warming the service in advance.
 
-Permanent hosting requires a one-time Render account and GitHub connection:
+Free hosting requires a one-time Render account and GitHub connection:
 
 1. Push the repository to GitHub.
 2. In Render, create a new Blueprint and select the repository.
 3. Confirm the `iems5731-lululemon` service detected from `render.yaml`.
-4. Choose the paid `0.5c-512mb` instance. Render's free instances sleep after inactivity and do not
-   support persistent disks.
-5. Deploy. Later `git push` updates redeploy the same URL without replacing the database disk.
+4. Keep the `free` instance configured in `render.yaml`.
+5. Deploy. Later `git push` updates redeploy the same URL; the free H2 database starts from a fresh
+   seeded catalog after a restart or redeploy.
 
 The container reads Render's `PORT` variable, and `app.public-base-url` remains unnecessary because the
 runtime API derives the public QR origin from the request host.
+
+## Group testing with GitHub Codespaces
+
+The included `.devcontainer/devcontainer.json` lets every repository collaborator open the project in
+GitHub Codespaces without installing Java locally:
+
+1. Invite each group member to the private GitHub repository.
+2. Each member opens **Code > Codespaces > Create codespace on main**.
+3. Run `cd groupXX/backend && ./mvnw spring-boot:run`.
+4. Open forwarded port `8080`.
+5. For a temporary shared URL, change the forwarded port visibility to **Public** while testing.
+
+Codespaces use each member's GitHub free usage quota. Stop unused codespaces when finished.
+
+For the presentation, the safest free chain is:
+
+1. Warm the Render preview several minutes before presenting.
+2. Keep a local `http://localhost:8080` copy running.
+3. Keep a Cloudflare Quick Tunnel as backup if the venue network blocks Render.
 
 Email verification defaults to local demo mode, which displays the short-lived code in the UI and logs
 it on the server. Real SMTP delivery is optional and uses an explicitly identified `IEMS Group 10`

@@ -6,16 +6,12 @@ services:
     dockerfilePath: ./Dockerfile
     dockerContext: .
     region: singapore
-    plan: 0.5c-512mb
+    plan: free
     healthCheckPath: /api/runtime
     envVars:
       - key: SPRING_DATASOURCE_URL
-        value: "jdbc:h2:file:/var/data/lululemon;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH"
+        value: "jdbc:h2:file:/tmp/lululemon;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH"
       - key: APP_JWT_SECRET
         generateValue: true
       - key: JAVA_OPTS
         value: "-XX:MaxRAMPercentage=75 -Dfile.encoding=UTF-8"
-    disk:
-      name: lululemon-data
-      mountPath: /var/data
-      sizeGB: 1
