@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="An educational, high-fidelity lululemon storefront replica for IEMS5731.">
+    <title>lululemon | Technical athletic apparel</title>
+    <link rel="preconnect" href="https://images.lululemon.com">
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261125an">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="announcement-bar">
+        <button class="announcement-arrow" type="button" aria-label="Previous announcement" data-announcement="-1">&#8249;</button>
+        <p id="announcement-text">Free delivery on orders above AED 500</p>
+        <button class="announcement-arrow" type="button" aria-label="Next announcement" data-announcement="1">&#8250;</button>
+    </div>
+
+    <div class="utility-bar">
+        <a href="/order-status" data-link>Track order</a>
+        <a href="/stores" data-link>Stores</a>
+        <button type="button" aria-label="Selected region United Arab Emirates">United Arab Emirates (AED)</button>
+    </div>
+
+    <header class="site-header" id="site-header">
+        <button class="icon-button mobile-menu-button" type="button" aria-label="Open menu" data-action="open-mobile-menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+
+        <a class="brand" href="/" data-link aria-label="lululemon home">
+            <svg class="brand-mark" viewBox="0 0 118 30" role="img" aria-label="lululemon">
+                <text x="1" y="22">lululemon</text>
+            </svg>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+            <div class="nav-group">
+                <a class="nav-link" href="/women" data-link data-menu="women">Women</a>
+                <div class="mega-menu" data-mega="women">
+                    <div class="mega-column">
+                        <p class="eyebrow">Shop by category</p>
+                        <a href="/shop?gender=women&category=womens-leggings" data-link>Leggings</a>
+                        <a href="/shop?gender=women&category=womens-sports-bras" data-link>Sports bras</a>
+                        <a href="/shop?gender=women&category=womens-tops" data-link>Tops</a>
+                        <a href="/shop?gender=women&category=womens-pants" data-link>Pants</a>
+                    </div>
+                    <div class="mega-column">
+                        <p class="eyebrow">Shop by activity</p>
+                        <a href="/shop?gender=women&activity=yoga" data-link>Yoga</a>
+                        <a href="/shop?gender=women&activity=running" data-link>Run</a>
+                        <a href="/shop?gender=women&activity=training" data-link>Train</a>
+                        <a href="/shop?gender=women" data-link>Shop all women</a>
+                    </div>
+                    <a class="mega-feature" href="/shop?gender=women&sort=newest" data-link>
+                        <img src="https://images.lululemon.com/is/image/lululemon/LW2CP8S_049106?wid=560&hei=680&fit=constrain" alt="Energy sports bra in rainforest green">
+                        <span>New season, new movement</span>
+                    </a>
+                </div>
+            </div>
+            <div class="nav-group">
+                <a class="nav-link" href="/men" data-link data-menu="men">Men</a>
+                <div class="mega-menu" data-mega="men">
+                    <div class="mega-column">
+                        <p class="eyebrow">Shop by category</p>
+                        <a href="/shop?gender=men&category=mens-tops" data-link>Tops</a>
+                        <a href="/shop?gender=men&category=mens-shorts" data-link>Shorts</a>
+                        <a href="/shop?gender=men&category=men-joggers" data-link>Joggers</a>
+                        <a href="/shop?gender=men&category=mens-pants" data-link>Pants</a>
+                    </div>
+                    <div class="mega-column">
+                        <p class="eyebrow">Shop by activity</p>
+                        <a href="/shop?gender=men&activity=training" data-link>Train</a>
+                        <a href="/shop?gender=men&activity=running" data-link>Run</a>
+                        <a href="/shop?gender=men&activity=hiking" data-link>Hike</a>
+                        <a href="/shop?gender=men" data-link>Shop all men</a>
+                    </div>
+                    <a class="mega-feature" href="/shop?gender=men&sort=newest" data-link>
+                        <img src="https://images.lululemon.com/is/image/lululemon/LW2CP8S_049106?wid=560&hei=680&fit=constrain" alt="Technical training apparel">
+                        <span>Made for every mile</span>
+                    </a>
+                </div>
+            </div>
+            <div class="nav-group">
+                <a class="nav-link" href="/accessories" data-link>Accessories</a>
+            </div>
+            <a class="nav-link nav-link-sale" href="/sale" data-link>Feel-Good Friday</a>
+        </nav>
+
+        <div class="header-actions">
+            <form class="header-search" id="header-search-form" role="search">
+                <button type="submit" aria-label="Search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+                </button>
+                <label class="sr-only" for="header-search-input">Search products</label>
+                <input id="header-search-input" name="q" type="search" autocomplete="off" placeholder="Search">
+            </form>
+            <button class="icon-button search-toggle" type="button" aria-label="Search" data-action="open-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+            </button>
+            <a class="header-account desktop-only" href="/account" data-link aria-label="Account">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5.2 20c.5-4 2.8-6 6.8-6s6.3 2 6.8 6"/></svg>
+                <span id="header-account-label">Sign in</span>
+            </a>
+            <a class="icon-button desktop-only" href="/wishlist" data-link aria-label="Wish list">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 5.8a5.2 5.2 0 0 0-7.4 0L12 7.1l-1.3-1.3a5.2 5.2 0 0 0-7.4 7.4L12 22l8.7-8.8a5.2 5.2 0 0 0 0-7.4Z"/></svg>
+            </a>
+            <button class="icon-button bag-button" type="button" aria-label="Open shopping bag" data-action="open-bag">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5h14l-1 12H6z"/><path d="M9 9V6.5a3 3 0 0 1 6 0V9"/></svg>
+                <span class="bag-count" id="bag-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1" aria-busy="true">
+        <div class="loading-grid" aria-label="Loading storefront">
+            <div class="loading-card"><div class="skeleton image"></div><div class="skeleton line"></div><div class="skeleton line short"></div></div>
+            <div class="loading-card"><div class="skeleton image"></div><div class="skeleton line"></div><div class="skeleton line short"></div></div>
+            <div class="loading-card"><div class="skeleton image"></div><div class="skeleton line"></div><div class="skeleton line short"></div></div>
+            <div class="loading-card"><div class="skeleton image"></div><div class="skeleton line"></div><div class="skeleton line short"></div></div>
+            <div class="loading-card"><div class="skeleton image"></div><div class="skeleton line"></div><div class="skeleton line short"></div></div>
+            <div class="loading-card"><div class="skeleton image"></div><div class="skeleton line"></div><div class="skeleton line short"></div></div>
+            <div class="loading-card"><div class="skeleton image"></div><div class="skeleton line"></div><div class="skeleton line short"></div></div>
+            <div class="loading-card"><div class="skeleton image"></div><div class="skeleton line"></div><div class="skeleton line short"></div></div>
+        </div>
+    </main>
+
+    <section class="newsletter-band" id="newsletter-carousel" aria-label="Marketing highlights">
+        <div class="newsletter-dots" role="tablist" aria-label="Marketing slides">
+            <button class="active" type="button" data-action="newsletter-slide" data-slide="0" role="tab" aria-selected="true" aria-label="Newsletter sign-up"></button>
+            <button type="button" data-action="newsletter-slide" data-slide="1" role="tab" aria-selected="false" aria-label="Feel-Good Friday offer"></button>
+            <button type="button" data-action="newsletter-slide" data-slide="2" role="tab" aria-selected="false" aria-label="Find a store"></button>
+        </div>
+        <div class="newsletter-slides">
+            <article class="newsletter-slide active" data-newsletter-slide="0">
+                <h2>Unlock Your 10% Off</h2>
+                <p>Sign up now and we will show you how to claim your 10% off offer. Be the first to know about new drops, community events, and more. Offer available for first-time sign-ups only.</p>
+                <div class="newsletter-preference" role="group" aria-labelledby="shop-preference-label">
+                    <span id="shop-preference-label">I usually shop for:</span>
+                    <label><input type="checkbox" name="shopPreference" value="women"> Women</label>
+                    <label><input type="checkbox" name="shopPreference" value="men"> Men</label>
+                </div>
+                <label class="newsletter-email-label" for="newsletter-email">Enter Email address *</label>
+                <form id="newsletter-form" class="newsletter-band-form">
+                    <input id="newsletter-email" type="email" placeholder="Enter Email address" required>
+                    <button type="submit">SIGN UP</button>
+                </form>
+                <p class="newsletter-consent">
+                    lululemon will use information you provide to deliver relevant information about our products and services,
+                    including offerings based on preferences and purchase history. To learn more, see our
+                    <a href="/help" data-link>Privacy Policy</a>.
+                </p>
+            </article>
+            <article class="newsletter-slide" data-newsletter-slide="1" aria-hidden="true">
+                <h2>Feel-good Friday. Up to 50% off.</h2>
+                <p>Hundreds of iconic styles, limited-time prices, and your next favourite waiting to be found.</p>
+                <a class="button-dark newsletter-slide-action" href="/sale" data-link>SHOP THE SALE</a>
+            </article>
+            <article class="newsletter-slide" data-newsletter-slide="2" aria-hidden="true">
+                <h2>Move with us, wherever you are.</h2>
+                <p>Find a nearby store for expert fit advice, community events, and the latest collection.</p>
+                <a class="button-dark newsletter-slide-action" href="/stores" data-link>FIND A STORE</a>
+            </article>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div>
+                <h2>CONTACT US</h2>
+                <a href="https://wa.me/85257315731" target="_blank" rel="noopener">WhatsApp</a>
+                <a href="/help" data-link>Self-Service Hub</a>
+                <a href="mailto:IEMSGroup10@gmail.com">IEMSGroup10@gmail.com</a>
+                <a href="https://www.instagram.com/lululemon/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.youtube.com/@lululemon" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <p class="footer-label">Phone</p>
+                <a href="tel:+85257315731">+852 5731 5731 (Toll Free)</a>
+            </div>
+            <div>
+                <h2>HELP</h2>
+                <a href="/order-status" data-link>Track Order</a>
+                <a href="/info/returns" data-link>Returns</a>
+                <a href="/info/ordering-payment" data-link>Ordering &amp; Payment</a>
+                <a href="/info/delivery" data-link>Delivery</a>
+            </div>
+            <div>
+                <h2>ABOUT US</h2>
+                <a href="/info/sustainability" data-link>Sustainability</a>
+                <a href="/info/careers" data-link>Our Careers</a>
+                <a href="/info/inclusion" data-link>Inclusion, Diversity, Equity &amp; Action</a>
+                <a href="/info/privacy" data-link>Privacy Policy</a>
+                <a href="/info/anti-fraud" data-link>Anti-fraud Demo</a>
+            </div>
+            <div>
+                <h2>CONNECT WITH US</h2>
+                <div class="social-links">
+                    <a href="mailto:IEMSGroup10@gmail.com" aria-label="Email IEMS Group 10">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m4 7 8 6 8-6"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/lululemon/" target="_blank" rel="noopener noreferrer"
+                       aria-label="lululemon on Instagram">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+                    </a>
+                    <a href="https://www.youtube.com/@lululemon" target="_blank" rel="noopener noreferrer"
+                       aria-label="lululemon on YouTube">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 lululemon athletica</span>
+            <span>Educational replica for IEMS5731</span>
+            <span>UAE | English</span>
+        </div>
+    </footer>
+
+    <div class="overlay" id="overlay" data-action="close-overlays"></div>
+
+    <section class="search-panel" id="search-panel" aria-hidden="true" aria-label="Search">
+        <div class="search-panel-top">
+            <form id="search-form" role="search">
+                <label class="sr-only" for="search-input">Search lululemon</label>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+                <input id="search-input" type="search" autocomplete="off" placeholder="What are you looking for?">
+            </form>
+            <button class="text-button" type="button" data-action="close-overlays">Close</button>
+        </div>
+        <div class="search-content" id="search-content">
+            <p class="eyebrow">Popular right now</p>
+            <div class="search-pills">
+                <a href="/shop?q=align" data-link>Align</a>
+                <a href="/shop?q=jogger" data-link>Joggers</a>
+                <a href="/shop?q=define" data-link>Define jacket</a>
+                <a href="/shop?q=everywhere" data-link>Everywhere belt bag</a>
+            </div>
+        </div>
+    </section>
+
+    <aside class="bag-drawer" id="bag-drawer" aria-hidden="true" aria-label="Shopping bag">
+        <div class="drawer-header">
+            <h2>Your bag</h2>
+            <button class="icon-button" type="button" aria-label="Close bag" data-action="close-overlays">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+            </button>
+        </div>
+        <div class="shipping-progress">
+            <p id="shipping-message"></p>
+            <div class="progress-track"><span id="shipping-progress"></span></div>
+        </div>
+        <div class="bag-lines" id="bag-lines"></div>
+        <div class="drawer-footer" id="drawer-footer"></div>
+    </aside>
+
+    <aside class="quick-shop-drawer" id="quick-shop-drawer" aria-hidden="true" aria-label="Quick Shop">
+        <div class="drawer-header">
+            <h2>Quick Shop</h2>
+            <button class="icon-button" type="button" aria-label="Close Quick Shop" data-action="close-overlays">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+            </button>
+        </div>
+        <div class="quick-shop-content" id="quick-shop-content"></div>
+    </aside>
+
+    <aside class="payment-drawer" id="payment-drawer" aria-hidden="true" aria-label="Demo payment">
+        <div class="drawer-header">
+            <h2>Demo payment</h2>
+            <button class="icon-button" type="button" aria-label="Close payment" data-action="close-overlays">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+            </button>
+        </div>
+        <div class="payment-content" id="payment-content"></div>
+    </aside>
+
+    <aside class="mobile-menu" id="mobile-menu" aria-hidden="true" aria-label="Mobile menu">
+        <div class="drawer-header">
+            <span class="mobile-menu-brand">lululemon</span>
+            <button class="icon-button" type="button" aria-label="Close menu" data-action="close-overlays">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+            </button>
+        </div>
+        <button class="mobile-menu-search" type="button" data-action="open-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+            <span>Search products</span>
+        </button>
+        <nav>
+            <a href="/women" data-link>Women</a>
+            <a href="/men" data-link>Men</a>
+            <a href="/accessories" data-link>Accessories</a>
+            <a class="mobile-sale-link" href="/sale" data-link>Feel-Good Friday</a>
+            <a href="/account" data-link>Account</a>
+            <a href="/wishlist" data-link>Wish list</a>
+            <a href="/order-status" data-link>Track order</a>
+            <a href="/stores" data-link>Find a store</a>
+        </nav>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <aside class="marketing-toast" id="marketing-toast" aria-label="Marketing offer">
+        <div class="marketing-toast-icon">Ω</div>
+        <p>Get 10% off your order! Sign up now and check your inbox to learn how to unlock your offer.</p>
+        <button class="marketing-toast-action" type="button" data-action="marketing-signup">Sign Up Now</button>
+        <button class="marketing-toast-close" type="button" aria-label="Close marketing offer" data-action="dismiss-marketing">&times;</button>
+    </aside>
+    <script src="/assets/vendor/qrcode.min.js"></script>
+    <script type="module" src="/assets/js/app.js?v=20261125an"></script>
+</body>
+</html>

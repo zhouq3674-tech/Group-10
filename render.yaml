@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: iems5731-lululemon
+    runtime: docker
+    rootDir: groupXX
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    region: singapore
+    plan: 0.5c-512mb
+    healthCheckPath: /api/runtime
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        value: "jdbc:h2:file:/var/data/lululemon;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH"
+      - key: APP_JWT_SECRET
+        generateValue: true
+      - key: JAVA_OPTS
+        value: "-XX:MaxRAMPercentage=75 -Dfile.encoding=UTF-8"
+    disk:
+      name: lululemon-data
+      mountPath: /var/data
+      sizeGB: 1

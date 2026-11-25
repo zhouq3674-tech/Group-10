@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <rect width="800" height="1000" fill="#f1f1ef"/>
+  <path d="M274 506c42-85 209-86 252 0 40 80-52 151-126 151s-166-71-126-151Z" fill="none" stroke="#c5c5c0" stroke-width="5"/>
+  <path d="M322 557h156M400 478v179" stroke="#c5c5c0" stroke-width="4"/>
+  <text x="400" y="765" fill="#8b8b86" font-family="Arial, sans-serif" font-size="28" text-anchor="middle" letter-spacing="5">LULULEMON</text>
+</svg>

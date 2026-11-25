@@ -1,0 +1,4 @@
+.DS_Store
+*.zip
+groupXX/backend/target/
+groupXX/backend/data/
