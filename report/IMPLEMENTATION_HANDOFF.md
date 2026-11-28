@@ -315,7 +315,7 @@ Member 1 写 catalog/search/filter/product SKU，Member 2 写 account/security�
 | 3:30-5:00 | Member 1 | Complete Feature List + Feature A |
 | 5:00-7:00 | Member 2 | Feature B + Architecture / Security |
 | 7:00-9:20 | Member 3 | Feature C + Hardest Feature |
-| 9:20-10:00 | Member 1 | Closing |
+| 9:20-10:00 | Member 3 | Closing |
 
 - 周琦的视频应按完整用户流程录制，并在断网时仍能播放。
 - 其他三位成员在 Google Slides 第一页填写自己的姓名，并各自补自己的 slides。
