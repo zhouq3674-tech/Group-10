@@ -21,9 +21,9 @@ To continue:
 
 ## 协作入口
 
-- GitHub: <https://github.com/zhouq3674-tech/iems5731-lululemon>
-- 提交 ZIP: <https://github.com/zhouq3674-tech/iems5731-lululemon/raw/main/group10.zip>
-- 邀请协作者 / Manage repository access: <https://github.com/zhouq3674-tech/iems5731-lululemon/settings/access>
+- GitHub: <https://github.com/zhouq3674-tech/Group-10>
+- 提交 ZIP: <https://github.com/zhouq3674-tech/Group-10/raw/main/group10.zip>
+- 邀请协作者 / Manage repository access: <https://github.com/zhouq3674-tech/Group-10/settings/access>
 - Report draft: <https://docs.google.com/document/d/1WZ5p9fq6DzkBOevWOEd-N0GnDsMdoDj_pfdR-awSgzM/edit?usp=sharing>
 - Presentation: <https://docs.google.com/presentation/d/12gG9eevTSJbxkNAiG3xtgB6UehvQQVRoBX2WwBx09JA/edit?usp=sharing>
 
