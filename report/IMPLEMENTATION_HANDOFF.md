@@ -37,9 +37,9 @@ GitHub 个人仓库没有一条可以重复使用、让所有点击者自动获�
 
 | 成员 | Report 直接责任 | Presentation 直接责任 |
 | --- | --- | --- |
-| Member 1（姓名待填） | Features A：Catalog、Search、Filter、Colour、Size 和 Product SKU | Introduction + Complete Feature List |
-| Member 2（姓名待填） | Features B：Account、Email Verification、JWT、Security、Wishlist、Address、Reviews 和 Order History | Architecture + Security |
-| Member 3（姓名待填） | Features C：Promotion、Cart、Inventory、Checkout、Payment、Tracking 和 Anti-phishing | Hardest Feature + Closing |
+| Member 1（姓名待填） | Features A：Catalog、Search、Filter、Colour、Size、Product SKU，以及图片、颜色标签和商品匹配 | Feature A + Hardest Feature: image/filter/product matching |
+| Member 2（姓名待填） | Features B：Account、Email Verification、JWT、Security、Wishlist、Address、Reviews 和 Order History | Introduction + Complete Feature List + Architecture/Security |
+| Member 3（姓名待填） | Features C：Promotion、Cart、Inventory、Checkout、Payment、Tracking 和 Anti-phishing | Feature C + Closing |
 | **周琦** | **Part 1 Target Websites；Part 2 UI Pairs（所有页面截图和 caption）** | **Demo 视频（Compare and Contrast）** |
 
 References、GenAI Declaration 和 Signed VeriGuide Receipt 不计入工作量比较。现有 References 和 GenAI 草稿由全员核对；周琦作为 group leader 提交 VeriGuide。Report 不增加 Problem Definition。
@@ -285,18 +285,16 @@ Member 1 写 catalog/search/filter/product SKU，Member 2 写 account/security�
 
 每个 feature 尽量对应一个 endpoint、class、test 或可演示 interaction。
 
-### Selected hardest feature - Member 3
+### Selected hardest feature - Member 1
 
-建议统一选择 **transactional inventory**。解释顺序是：
+最困难功能是 **商品图片、颜色标签、筛选标签与商品数据的匹配**。解释顺序是：
 
-1. Product 与 Variant 的 schema。
-2. 同一 SKU 的颜色、尺码和库存。
-3. 条件 UPDATE 防止负库存。
-4. 多行订单中任何一项失败都 rollback。
-5. 409 response 和 cart preservation。
-6. Test evidence。
-
-这比只讲一个动画更能体现 database、backend、security 和 frontend 的整体工作。
+1. Product、Variant 和 optionCode 的关系。
+2. 筛选项的 `colorName` 必须与结果商品的 Variant 颜色一致。
+3. 商品卡的图片、颜色点、详情页 swatch 和 gallery 必须引用同一套颜色数据。
+4. 选择颜色后，尺码和库存仍属于同一个 Variant。
+5. 用黑色、蓝色等容易混淆的颜色测试筛选结果与商品图片是否对应。
+6. 展示修复前后证据和自动化测试。
 
 ### Part 4 References - 支持事项，不计入分工
 
@@ -310,11 +308,11 @@ Member 1 写 catalog/search/filter/product SKU，Member 2 写 account/security�
 
 | 时间 | 成员 | 内容 |
 | --- | --- | --- |
-| 0:00-1:00 | Member 1 | Introduction |
+| 0:00-1:00 | Member 2 | Introduction |
 | 1:00-3:30 | 周琦 | Compare and Contrast Demo 视频 |
-| 3:30-5:00 | Member 1 | Complete Feature List + Feature A |
-| 5:00-7:00 | Member 2 | Feature B + Architecture / Security |
-| 7:00-9:20 | Member 3 | Feature C + Hardest Feature |
+| 3:30-5:00 | Member 2 | Complete Feature List + Architecture / Security |
+| 5:00-6:30 | Member 3 | Feature C |
+| 6:30-9:20 | Member 1 | Feature A + Hardest Feature |
 | 9:20-10:00 | Member 3 | Closing |
 
 - 周琦的视频应按完整用户流程录制，并在断网时仍能播放。
