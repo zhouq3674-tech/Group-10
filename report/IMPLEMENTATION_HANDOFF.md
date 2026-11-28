@@ -1,13 +1,28 @@
-# IEMS5731 Group 10 lululemon 实现说明
+# IEMS5731 Group 10 lululemon Implementation Handoff
 
 这份说明给组员写报告、准备 Presentation 和修改代码时使用。报告正文与分工以共享 Google Doc 为准；最终提交文件是 `group10.zip`、报告 PDF 和 VeriGuide 回执。
 
 **完成时间：2026 年 12 月 6 日之前。**
 
+## Handoff summary
+
+This document is the technical handoff for the completed implementation. The storefront already contains
+the Java backend, H2 persistence, REST APIs, responsive frontend, account flow, transactional inventory,
+promotion pricing, simulated payment and anti-phishing tracking. The remaining team work is to add the
+assigned report evidence, record the demo video, complete the slides and verify the final submission.
+
+To continue:
+
+1. Download the latest `group10.zip` or clone the repository.
+2. Read the architecture, data model and feature sections below.
+3. Run the backend and the test suite before changing code.
+4. Update only the section assigned to you in the shared Google Doc.
+5. Rebuild `group10.zip` after any code change and keep the report and VeriGuide receipt outside it.
+
 ## 协作入口
 
 - GitHub: <https://github.com/zhouq3674-tech/iems5731-lululemon>
-- Stable project hub: <https://zhouq3674-tech.github.io/iems5731-lululemon/>
+- Stable project hub: <https://zhouq3674-tech.github.io/iems5731-lululemon-hub/>
 - 提交 ZIP: <https://github.com/zhouq3674-tech/iems5731-lululemon/raw/main/group10.zip>
 - 邀请协作者 / Manage repository access: <https://github.com/zhouq3674-tech/iems5731-lululemon/settings/access>
 - Report draft: <https://docs.google.com/document/d/1WZ5p9fq6DzkBOevWOEd-N0GnDsMdoDj_pfdR-awSgzM/edit?usp=sharing>
@@ -304,12 +319,12 @@ Presenter 3 写账户安全问题，Presenter 4 写商品、折扣、库存、Ch
 
 ## 演示页打不开时
 
-维护一个统一的主入口：<https://zhouq3674-tech.github.io/iems5731-lululemon/>。组员只使用这个入口。如果线上 Java demo 暂时不可访问：
+维护一个统一的主入口：<https://zhouq3674-tech.github.io/iems5731-lululemon-hub/>。组员只使用这个入口。如果线上 Java demo 暂时不可访问：
 
 1. 先观看周琦准备的 Demo 视频。
 2. 再按本地运行步骤启动 `group10/backend`。
 3. 使用 `http://localhost:8080` 查看实际页面。
-4. 如果只是 GitHub Pages 项目主页打不开，使用 repository 的 README 和 `TEAM_IMPLEMENTATION_GUIDE.md` 阅读说明。
+4. 如果只是 GitHub Pages 项目主页打不开，使用 repository 的 README 和 `report/IMPLEMENTATION_HANDOFF.md` 阅读说明。
 5. Presentation 前至少提前一天测试主入口，并把视频下载到本机作为离线备份。
 
 不要在群里同时发布多个临时 tunnel URL。最终只保留一个主入口；临时地址只作为当天故障时的备用，并明确说明有效期。

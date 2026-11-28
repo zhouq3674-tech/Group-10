@@ -7,8 +7,8 @@ The submitted code folder is [group10](./group10). The downloadable submission a
 
 ## Group working files
 
-- [Implementation guide / 实现说明](./TEAM_IMPLEMENTATION_GUIDE.md)
-- [Stable project hub](https://zhouq3674-tech.github.io/iems5731-lululemon/)
+- [Implementation handoff / 实现交接文档](./report/IMPLEMENTATION_HANDOFF.md)
+- [Stable project hub](https://zhouq3674-tech.github.io/iems5731-lululemon-hub/)
 - [Report draft](https://docs.google.com/document/d/1WZ5p9fq6DzkBOevWOEd-N0GnDsMdoDj_pfdR-awSgzM/edit?usp=sharing)
 - [Presentation slides](https://docs.google.com/presentation/d/12gG9eevTSJbxkNAiG3xtgB6UehvQQVRoBX2WwBx09JA/edit?usp=sharing)
 - [Download group10.zip](./group10.zip)
