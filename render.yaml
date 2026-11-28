@@ -2,7 +2,7 @@ services:
   - type: web
     name: iems5731-lululemon
     runtime: docker
-    rootDir: groupXX
+    rootDir: group10
     dockerfilePath: ./Dockerfile
     dockerContext: .
     region: singapore

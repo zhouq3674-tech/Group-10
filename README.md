@@ -2,7 +2,24 @@
 
 This workspace contains an educational, full-stack lululemon storefront replica for the IEMS5731 group project. It uses the UAE product response from `louisuy/lll-api-playground` as seed data and runs on Java 17, Spring Boot, Spring Data JPA, H2, and a responsive HTML/CSS/JavaScript frontend.
 
-The submitted code folder is [groupXX](./groupXX). Rename it to the actual group number before creating the submission archive.
+The submitted code folder is [group10](./group10). The downloadable submission archive is
+[group10.zip](./group10.zip).
+
+## Group working files
+
+- [Implementation guide / 实现说明](./TEAM_IMPLEMENTATION_GUIDE.md)
+- [Stable project hub](https://zhouq3674-tech.github.io/iems5731-lululemon/)
+- [Report draft](https://docs.google.com/document/d/1WZ5p9fq6DzkBOevWOEd-N0GnDsMdoDj_pfdR-awSgzM/edit?usp=sharing)
+- [Presentation slides](https://docs.google.com/presentation/d/12gG9eevTSJbxkNAiG3xtgB6UehvQQVRoBX2WwBx09JA/edit?usp=sharing)
+- [Download group10.zip](./group10.zip)
+- [Manage repository access / 邀请协作者](https://github.com/zhouq3674-tech/iems5731-lululemon/settings/access)
+
+All members should finish their assigned report and presentation work before 6 December 2026.
+
+GitHub does not provide one reusable invite link that grants write access to everyone. The repository
+owner must open **Manage access**, click **Add people**, enter each member's GitHub username or email,
+and assign the **Write** role. Members then accept the GitHub invitation. A member without write access
+can still edit in a fork and open a pull request.
 
 ## What is implemented
 
@@ -40,7 +57,7 @@ Requirements:
 From the project root:
 
 ```bash
-cd groupXX/backend
+cd group10/backend
 ./mvnw spring-boot:run
 ```
 
@@ -88,7 +105,7 @@ GitHub Codespaces without installing Java locally:
 
 1. Invite each group member to the private GitHub repository.
 2. Each member opens **Code > Codespaces > Create codespace on main**.
-3. Run `cd groupXX/backend && ./mvnw spring-boot:run`.
+3. Run `cd group10/backend && ./mvnw spring-boot:run`.
 4. Open forwarded port `8080`.
 5. For a temporary shared URL, change the forwarded port visibility to **Public** while testing.
 
@@ -132,19 +149,19 @@ The full source data is kept outside the deliverable folder so the submission ar
 ```bash
 python3 tools/build_catalog.py \
   source-data/LULUAE.json \
-  groupXX/backend/src/main/resources/data/catalog.json
+  group10/backend/src/main/resources/data/catalog.json
 ```
 
 To force a clean seed, move the generated database aside before restarting:
 
 ```bash
-mv groupXX/backend/data/lululemon.mv.db /tmp/lululemon.mv.db
+mv group10/backend/data/lululemon.mv.db /tmp/lululemon.mv.db
 ```
 
 ## Test
 
 ```bash
-cd groupXX/backend
+cd group10/backend
 ./mvnw test
 ```
 
@@ -155,19 +172,18 @@ insufficient-stock rollback, email verification, guest checkout, and order looku
 
 ## Package for Blackboard
 
-Replace `XX` with the assigned group number, then create the archive:
+Create the archive from the current project root:
 
 ```bash
-mv groupXX group14
-ditto -c -k --sequesterRsrc --keepParent group14 group14.zip
+ditto -c -k --sequesterRsrc --keepParent group10 group10.zip
 ```
 
-Submit `group14.zip`, the PDF report, and the signed VeriGuide receipt separately as required by the course brief.
+Submit `group10.zip`, the PDF report, and the signed VeriGuide receipt separately as required by the course brief.
 
 ## Architecture
 
 ```text
-groupXX/
+group10/
 ├── backend/
 │   ├── src/main/java/...       Spring Boot controllers, services, entities
 │   ├── src/main/resources/     application config and compact catalog seed
