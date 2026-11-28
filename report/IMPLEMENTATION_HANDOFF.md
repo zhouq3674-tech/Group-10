@@ -22,7 +22,6 @@ To continue:
 ## 协作入口
 
 - GitHub: <https://github.com/zhouq3674-tech/iems5731-lululemon>
-- Stable project hub: <https://zhouq3674-tech.github.io/iems5731-lululemon-hub/>
 - 提交 ZIP: <https://github.com/zhouq3674-tech/iems5731-lululemon/raw/main/group10.zip>
 - 邀请协作者 / Manage repository access: <https://github.com/zhouq3674-tech/iems5731-lululemon/settings/access>
 - Report draft: <https://docs.google.com/document/d/1WZ5p9fq6DzkBOevWOEd-N0GnDsMdoDj_pfdR-awSgzM/edit?usp=sharing>
@@ -317,17 +316,17 @@ Presenter 3 写账户安全问题，Presenter 4 写商品、折扣、库存、Ch
 - 每个 speaker 只使用自己负责的功能作证据，避免三个人重复讲同一部分。
 - 提前把截图、视频和本地运行版本准备好，不要依赖现场临时打开官网。
 
-## 演示页打不开时
+## 本地演示安排
 
-维护一个统一的主入口：<https://zhouq3674-tech.github.io/iems5731-lululemon-hub/>。组员只使用这个入口。如果线上 Java demo 暂时不可访问：
+本项目不维护公开 Demo URL。组员按以下步骤查看完整功能：
 
-1. 先观看周琦准备的 Demo 视频。
-2. 再按本地运行步骤启动 `group10/backend`。
-3. 使用 `http://localhost:8080` 查看实际页面。
-4. 如果只是 GitHub Pages 项目主页打不开，使用 repository 的 README 和 `report/IMPLEMENTATION_HANDOFF.md` 阅读说明。
-5. Presentation 前至少提前一天测试主入口，并把视频下载到本机作为离线备份。
+1. 从 GitHub 下载最新的 `group10.zip`。
+2. 解压后在 Terminal 进入 `group10/backend`。
+3. 运行 `./mvnw spring-boot:run`。
+4. 打开 `http://localhost:8080`。
+5. Presentation 前至少提前一天完成本地运行测试，并准备周琦的 Demo 视频作为离线备份。
 
-不要在群里同时发布多个临时 tunnel URL。最终只保留一个主入口；临时地址只作为当天故障时的备用，并明确说明有效期。
+如需用手机扫码演示付款流程，手机和电脑必须连接同一个 Wi-Fi，并使用电脑的局域网 IP 代替 `localhost`。不要依赖外部临时 tunnel 或共享 hosting 地址。
 
 ## 提交边界
 

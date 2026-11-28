@@ -8,7 +8,6 @@ The submitted code folder is [group10](./group10). The downloadable submission a
 ## Group working files
 
 - [Implementation handoff / 实现交接文档](./report/IMPLEMENTATION_HANDOFF.md)
-- [Stable project hub](https://zhouq3674-tech.github.io/iems5731-lululemon-hub/)
 - [Report draft](https://docs.google.com/document/d/1WZ5p9fq6DzkBOevWOEd-N0GnDsMdoDj_pfdR-awSgzM/edit?usp=sharing)
 - [Presentation slides](https://docs.google.com/presentation/d/12gG9eevTSJbxkNAiG3xtgB6UehvQQVRoBX2WwBx09JA/edit?usp=sharing)
 - [Download group10.zip](./group10.zip)
@@ -20,6 +19,9 @@ GitHub does not provide one reusable invite link that grants write access to eve
 owner must open **Manage access**, click **Add people**, enter each member's GitHub username or email,
 and assign the **Write** role. Members then accept the GitHub invitation. A member without write access
 can still edit in a fork and open a pull request.
+
+This project has no maintained public demo URL. Every member should download the latest `group10.zip`,
+unzip it, and run the Spring Boot backend locally.
 
 ## What is implemented
 
@@ -65,57 +67,16 @@ Open [http://localhost:8080](http://localhost:8080).
 
 The campaign page is available at [http://localhost:8080/sale](http://localhost:8080/sale).
 
-## Share the running demo
+## Local group testing
 
-For viewers on another network, start a temporary HTTPS tunnel in a second terminal:
+Each member runs the application on their own machine before 6 December:
 
-```bash
-cloudflared tunnel --url http://127.0.0.1:8080 --no-autoupdate
-```
+1. Download the latest `group10.zip`.
+2. Unzip it and open a terminal in `group10/backend`.
+3. Run `./mvnw spring-boot:run`.
+4. Open `http://localhost:8080`.
 
-Cloudflare prints a random `https://...trycloudflare.com` address. Share that address while both the
-Spring Boot process and the tunnel process remain open. The app derives its QR-code origin from the public
-request host, so the payment QR code also uses the tunnel address. Quick Tunnel links are temporary and
-change after the tunnel restarts; they require internet access and are suitable for the course
-demonstration rather than permanent deployment.
-
-## Free hosted preview
-
-The repository includes `Dockerfile`, `.dockerignore` and `render.yaml` for a free Render web service.
-The `onrender.com` URL remains stable across deployments, but a free instance sleeps after inactivity
-and its local H2 data resets after a restart or redeploy. This is sufficient for group review and a live
-presentation after warming the service in advance.
-
-Free hosting requires a one-time Render account and GitHub connection:
-
-1. Push the repository to GitHub.
-2. In Render, create a new Blueprint and select the repository.
-3. Confirm the `iems5731-lululemon` service detected from `render.yaml`.
-4. Keep the `free` instance configured in `render.yaml`.
-5. Deploy. Later `git push` updates redeploy the same URL; the free H2 database starts from a fresh
-   seeded catalog after a restart or redeploy.
-
-The container reads Render's `PORT` variable, and `app.public-base-url` remains unnecessary because the
-runtime API derives the public QR origin from the request host.
-
-## Group testing with GitHub Codespaces
-
-The included `.devcontainer/devcontainer.json` lets every repository collaborator open the project in
-GitHub Codespaces without installing Java locally:
-
-1. Invite each group member to the private GitHub repository.
-2. Each member opens **Code > Codespaces > Create codespace on main**.
-3. Run `cd group10/backend && ./mvnw spring-boot:run`.
-4. Open forwarded port `8080`.
-5. For a temporary shared URL, change the forwarded port visibility to **Public** while testing.
-
-Codespaces use each member's GitHub free usage quota. Stop unused codespaces when finished.
-
-For the presentation, the safest free chain is:
-
-1. Warm the Render preview several minutes before presenting.
-2. Keep a local `http://localhost:8080` copy running.
-3. Keep a Cloudflare Quick Tunnel as backup if the venue network blocks Render.
+Keep the complete Java application and database local. There is no maintained shared demo address.
 
 Email verification defaults to local demo mode, which displays the short-lived code in the UI and logs
 it on the server. Real SMTP delivery is optional and uses an explicitly identified `IEMS Group 10`

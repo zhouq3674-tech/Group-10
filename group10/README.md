@@ -12,17 +12,7 @@ cd backend
 ./mvnw spring-boot:run
 ```
 
-Open <http://localhost:8080>.
-
-To let someone on another network view the running app, use a second terminal:
-
-```bash
-cloudflared tunnel --url http://127.0.0.1:8080 --no-autoupdate
-```
-
-Share the generated `https://...trycloudflare.com` address only while the Spring Boot process and tunnel
-remain running. The address changes when the tunnel restarts. The internal QR code follows the public
-request host, so it remains usable through the shared link.
+Open <http://localhost:8080>. This project uses local demonstration only; no public demo URL is maintained.
 
 The campaign page is <http://localhost:8080/sale>. Configure the campaign in
 `backend/src/main/resources/application.properties`:
