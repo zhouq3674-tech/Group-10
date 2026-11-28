@@ -37,12 +37,12 @@ GitHub 个人仓库没有一条可以重复使用、让所有点击者自动获�
 
 | 成员 | Report 直接责任 | Presentation 直接责任 |
 | --- | --- | --- |
-| Presenter 1（请填写姓名） | 汇总 UI Pairs；汇总 Features and Functionalities；References；汇总 GenAI Declaration；最终合并报告 | Introduction、页面范围说明和结尾总结 |
-| 周琦 | Target Websites：官网链接、选择原因、项目范围和数据限制 | Compare and Contrast Demo 视频 |
-| Presenter 3（请填写姓名） | Account、邮箱验证、JWT、安全、wishlist、地址、评论和订单历史的 UI Pairs 与 function 文字 | 完整功能清单、系统架构、后端与安全设计 |
-| Presenter 4（请填写姓名） | Sale、Search、Product Detail、Shopping Bag、Checkout、Payment、QR tracking、Stores、Help 的 UI Pairs；折扣、购物车、库存事务、付款和反诈骗 function 文字 | 核心技术难点、事务库存、付款追踪和反诈骗流程 |
+| Member 1（姓名待填） | Features A：Catalog、Search、Filter、Colour、Size 和 Product SKU | Introduction + Complete Feature List |
+| Member 2（姓名待填） | Features B：Account、Email Verification、JWT、Security、Wishlist、Address、Reviews 和 Order History | Architecture + Security |
+| Member 3（姓名待填） | Features C：Promotion、Cart、Inventory、Checkout、Payment、Tracking 和 Anti-phishing | Hardest Feature + Closing |
+| **周琦** | **Part 1 Target Websites；Part 2 UI Pairs（所有页面截图和 caption）** | **Demo 视频（Compare and Contrast）** |
 
-Career 与 Sustainability 的 UI Pair 由 Presenter 1 负责。周琦的 Target Websites 直接说明 Demo 中的目标网站与数据范围，Presentation 内容仍以 Demo 视频为主。周琦作为 group leader 只额外负责一次 VeriGuide 提交和签署。
+References、GenAI Declaration 和 Signed VeriGuide Receipt 不计入工作量比较。现有 References 和 GenAI 草稿由全员核对；周琦作为 group leader 提交 VeriGuide。Report 不增加 Problem Definition。
 
 ## 项目范围
 
@@ -252,13 +252,13 @@ cd group10/backend
 
 每个成员只写自己负责的内容，并留下可验证证据。
 
-### Target Websites - 周琦
+### Part 1 Target Websites - 周琦
 
 写目标网站名称、链接、为什么选择它、页面范围、难度和数据快照限制。不要声称与 lululemon 有关联。
 
-### UI Pairs - Presenter 1 汇总
+### Part 2 UI Pairs - 周琦
 
-Presenter 1、Presenter 3 和 Presenter 4 分别完成自己的页面组。
+周琦负责所有页面截图、双栏排版和 caption。
 
 每个 page pair 使用相同 viewport 和 zoom。Caption 用这个结构：
 
@@ -269,9 +269,9 @@ It uses [fixed snapshot or simulated data] for [reason].
 
 不要只写 “looks the same”。说明 header、filter、colour、size、cart、authentication 或 transaction 中具体哪一项被比较。
 
-### Features and Functionalities - Presenter 1 汇总
+### Part 3 Features and Functionalities
 
-Presenter 3 写账户安全问题，Presenter 4 写商品、折扣、库存、Checkout 和付款问题。
+Member 1 写 catalog/search/filter/product SKU，Member 2 写 account/security，Member 3 写 cart/promotion/inventory/checkout/payment。
 
 先写完整的 feature list，再按 domain 解释：
 
@@ -285,7 +285,7 @@ Presenter 3 写账户安全问题，Presenter 4 写商品、折扣、库存、Ch
 
 每个 feature 尽量对应一个 endpoint、class、test 或可演示 interaction。
 
-### Selected hardest feature - Presenter 4
+### Selected hardest feature - Member 3
 
 建议统一选择 **transactional inventory**。解释顺序是：
 
@@ -298,21 +298,27 @@ Presenter 3 写账户安全问题，Presenter 4 写商品、折扣、库存、Ch
 
 这比只讲一个动画更能体现 database、backend、security 和 frontend 的整体工作。
 
-### References - Presenter 1
+### Part 4 References - 支持事项，不计入分工
 
 列出 runtime dependencies、外部资料、图片和开源研究项目。不要把 AI 工具混进 third-party software list。
 
-### GenAI Declaration - Presenter 1 汇总
+### Part 5 GenAI Declaration - 全员核对，不计入分工
 
 汇总每个成员实际使用的工具，完整写明用途和人工检查方式。全员在提交前确认内容。
 
 ## Presentation 准备
 
-- 周琦负责 Demo 视频。视频应按完整用户流程录制，并在断网时仍能播放。
-- Presenter 1 负责 Introduction、Target Website、页面比较和结尾总结。
-- Presenter 3 负责完整功能清单、架构、后端和安全。
-- Presenter 4 负责最难功能、事务库存、付款追踪和反诈骗。
-- 其他三位成员在 Google Slides 第一页填写自己的姓名。
+| 时间 | 成员 | 内容 |
+| --- | --- | --- |
+| 0:00-1:00 | Member 1 | Introduction |
+| 1:00-3:30 | 周琦 | Compare and Contrast Demo 视频 |
+| 3:30-5:00 | Member 1 | Complete Feature List + Feature A |
+| 5:00-7:00 | Member 2 | Feature B + Architecture / Security |
+| 7:00-9:20 | Member 3 | Feature C + Hardest Feature |
+| 9:20-10:00 | Member 1 | Closing |
+
+- 周琦的视频应按完整用户流程录制，并在断网时仍能播放。
+- 其他三位成员在 Google Slides 第一页填写自己的姓名，并各自补自己的 slides。
 - 每个 speaker 只使用自己负责的功能作证据，避免三个人重复讲同一部分。
 - 提前把截图、视频和本地运行版本准备好，不要依赖现场临时打开官网。
 
