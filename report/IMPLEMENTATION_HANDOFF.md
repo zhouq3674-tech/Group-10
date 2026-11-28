@@ -37,12 +37,12 @@ GitHub 个人仓库没有一条可以重复使用、让所有点击者自动获�
 
 | 成员 | Report 直接责任 | Presentation 直接责任 |
 | --- | --- | --- |
-| Presenter 1（请填写姓名） | Target Websites；汇总 UI Pairs；汇总 Features and Functionalities；References；汇总 GenAI Declaration；最终合并报告 | Introduction、Target Website、页面比较和结尾总结 |
-| 周琦 | Problem Definition | Demo 视频 |
+| Presenter 1（请填写姓名） | 汇总 UI Pairs；汇总 Features and Functionalities；References；汇总 GenAI Declaration；最终合并报告 | Introduction、页面范围说明和结尾总结 |
+| 周琦 | Target Websites：官网链接、选择原因、项目范围和数据限制 | Compare and Contrast Demo 视频 |
 | Presenter 3（请填写姓名） | Account、邮箱验证、JWT、安全、wishlist、地址、评论和订单历史的 UI Pairs 与 function 文字 | 完整功能清单、系统架构、后端与安全设计 |
 | Presenter 4（请填写姓名） | Sale、Search、Product Detail、Shopping Bag、Checkout、Payment、QR tracking、Stores、Help 的 UI Pairs；折扣、购物车、库存事务、付款和反诈骗 function 文字 | 核心技术难点、事务库存、付款追踪和反诈骗流程 |
 
-Career 与 Sustainability 的 UI Pair 由 Presenter 1 负责。周琦作为 group leader 只额外负责一次 VeriGuide 提交和签署，不承担其他 Report 正文。
+Career 与 Sustainability 的 UI Pair 由 Presenter 1 负责。周琦的 Target Websites 直接说明 Demo 中的目标网站与数据范围，Presentation 内容仍以 Demo 视频为主。周琦作为 group leader 只额外负责一次 VeriGuide 提交和签署。
 
 ## 项目范围
 
@@ -252,7 +252,7 @@ cd group10/backend
 
 每个成员只写自己负责的内容，并留下可验证证据。
 
-### Target Websites - Presenter 1
+### Target Websites - 周琦
 
 写目标网站名称、链接、为什么选择它、页面范围、难度和数据快照限制。不要声称与 lululemon 有关联。
 
