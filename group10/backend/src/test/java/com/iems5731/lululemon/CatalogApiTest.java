@@ -62,6 +62,30 @@ class CatalogApiTest {
     }
 
     @Test
+    void accessorySubcategoriesMapToTheirOwnProducts() throws Exception {
+        String filterBody = mockMvc.perform(get("/api/filters"))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        JsonNode categoryOptions = objectMapper.readTree(filterBody).path(0).path("options");
+        List<String> categoryValues = new ArrayList<>();
+        categoryOptions.forEach(option -> categoryValues.add(option.path("value").asText()));
+        assertThat(categoryValues).contains("bags", "shoes", "water-bottles");
+
+        mockMvc.perform(get("/api/products").param("category", "bags").param("pageSize", "1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.total").value(59))
+                .andExpect(jsonPath("$.products[0].name").value("3-in-1 Gym Duffle Bag 30L"));
+        mockMvc.perform(get("/api/products").param("category", "shoes").param("pageSize", "1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.total").value(17))
+                .andExpect(jsonPath("$.products[0].name").value("Women's Restfeel Slide"));
+        mockMvc.perform(get("/api/products").param("category", "water-bottles").param("pageSize", "1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.total").value(18))
+                .andExpect(jsonPath("$.products[0].name").value("Back To Life Sport Bottle 24oz"));
+    }
+
+    @Test
     void saleFilterReturnsOnlyDiscountedProducts() throws Exception {
         mockMvc.perform(get("/api/products")
                         .param("sale", "true")

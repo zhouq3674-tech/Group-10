@@ -70,14 +70,14 @@ Group 10 used generative AI as a coding, review and documentation assistant. The
 
 | AI tool | Date / version | How it was used | Verification and human control |
 | --- | --- | --- | --- |
-| OpenAI Codex (GPT-5) | 6 December 2026 | Requirements analysis; Java/Spring Security development; live official-site comparison; responsive storefront redesign; catalogue, filter, colour, SKU, bag and checkout work; payment and anti-phishing simulation; automated tests; browser QA; screenshots, report assembly and release packaging. | Reviewed against the running application and checked with 27 passing tests, browser walkthroughs at multiple viewport sizes, screenshot inspection and manual comparison with the official UAE site. |
+| OpenAI Codex (GPT-5) | 6 December 2026 | Requirements analysis; Java/Spring Security development; live official-site comparison; responsive storefront redesign; catalogue, filter, colour, SKU, bag and checkout work; payment and anti-phishing simulation; automated tests; browser QA; screenshots, report assembly and release packaging. | Reviewed against the running application and checked with 28 passing tests, browser walkthroughs at multiple viewport sizes, screenshot inspection and manual comparison with the official UAE site. |
 | Anthropic Claude Code | 2.1.332; 5-6 December 2026 | Independent read-only review of the frontend diff, responsive layout, filter behaviour and related regression risks. | Suggestions were reproduced against the code or running site before use. Incorrect or unsupported recommendations were rejected; final edits and verification were performed in the main Codex session. |
 | DeepSeek Harness / DeepSeek model agents | 6 December 2026 | Parallel attempts to inspect the official page and the local visual implementation. | No unreviewed generated code was adopted. The main Codex session independently derived and verified the final changes from browser and source evidence. |
 
 ### Scope and controls
 
 - AI assisted with code scaffolding, debugging, interface work, tests and documentation.
-- Compilation, 27 automated tests and browser walkthroughs at desktop and mobile sizes verified the integrated result.
+- Compilation, 28 automated tests and browser walkthroughs at desktop and mobile sizes verified the integrated result.
 - The Java backend enforces authentication, validation and inventory; the frontend is not the authority.
 - Suggestions that conflicted with the brief, data model or observed behaviour were rejected or corrected.
 - No real customer records, production credentials, card details or government identifiers were deliberately supplied.

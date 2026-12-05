@@ -49,7 +49,10 @@ public class CatalogService {
             Map.entry("mens-coats-and-jackets", "Men's coats and jackets"),
             Map.entry("mens-hoodies-and-sweatshirts", "Men's hoodies and sweatshirts"),
             Map.entry("men-activity-training", "Training"),
-            Map.entry("accessories", "Accessories")
+            Map.entry("accessories", "Accessories"),
+            Map.entry("bags", "Bags"),
+            Map.entry("shoes", "Shoes"),
+            Map.entry("water-bottles", "Water Bottles")
     );
 
     private final ProductRepository productRepository;
@@ -264,7 +267,23 @@ public class CatalogService {
     }
 
     private java.util.stream.Stream<String> relevantCategoryCodes(Product product) {
-        return product.getCategoryCodes().stream().filter(code -> categoryMatchesGender(product, code));
+        return product.getCategoryCodes().stream()
+                .filter(code -> !"bags".equalsIgnoreCase(code) || isBagProduct(product))
+                .filter(code -> categoryMatchesGender(product, code));
+    }
+
+    private boolean isBagProduct(Product product) {
+        String name = product.getName() == null
+                ? ""
+                : product.getName().toLowerCase(Locale.ROOT);
+        return name.contains("bag")
+                || name.contains("backpack")
+                || name.contains("tote")
+                || name.contains("duffle")
+                || name.contains("carryall")
+                || name.contains("sling")
+                || name.contains("wristlet")
+                || name.contains("pouch");
     }
 
     private boolean categoryMatchesGender(Product product, String code) {

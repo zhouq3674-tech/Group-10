@@ -12,7 +12,7 @@ Group 10 used generative AI as a coding, review and documentation assistant. The
 
 | Tool | Use | Verification and human control |
 | --- | --- | --- |
-| OpenAI Codex (GPT-5) | Requirements analysis; Java and Spring Security development; official-site comparison; responsive storefront redesign; catalogue, filter, colour, SKU, inventory, cart and checkout work; payment and anti-phishing simulation; tests, screenshots, report assembly and release packaging. | Reviewed against the running application. The backend suite passed 27 tests. Browser checks covered desktop and mobile widths, filter combinations, product variants, cart and navigation. |
+| OpenAI Codex (GPT-5) | Requirements analysis; Java and Spring Security development; official-site comparison; responsive storefront redesign; catalogue, filter, colour, SKU, inventory, cart and checkout work; payment and anti-phishing simulation; tests, screenshots, report assembly and release packaging. | Reviewed against the running application. The backend suite passed 28 tests. Browser checks covered desktop and mobile widths, filter combinations, product variants, cart and navigation. |
 | Anthropic Claude Code 2.1.332 | Independent read-only review of the frontend diff, responsive layout and filter regression risks. | Suggestions were reproduced against source or runtime evidence before use. Unsupported recommendations were rejected. Final edits were completed in the main Codex session. |
 | DeepSeek Harness / DeepSeek model agents | Parallel attempts to inspect the official page and local visual implementation. | No unreviewed generated code was adopted. The main Codex session independently derived and verified the final changes. |
 

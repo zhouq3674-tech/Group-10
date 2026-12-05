@@ -1,4 +1,4 @@
-import {api, clearAuthSession, getAuthSession} from "./api.js?v=20261205home3";
+import {api, clearAuthSession, getAuthSession} from "./api.js?v=20261206bagshoes";
 import {
     ICONS,
     escapeHtml,
@@ -8,7 +8,7 @@ import {
     productCard,
     safeImage,
     skeletonGrid
-} from "./ui.js?v=20261205home3";
+} from "./ui.js?v=20261206bagshoes";
 
 const WISHLIST_KEY = "lululemon-clone-wishlist";
 const PAYMENT_UNLOCK_KEY = "lululemon-demo-payment-unlocked";
@@ -698,8 +698,8 @@ async function homePage() {
             <nav class="mobile-quick-links" aria-label="Featured shops">
                 <a href="/shop?gender=women&sort=newest" data-link>Women's What's New</a>
                 <a href="/shop?gender=men&sort=newest" data-link>Men's What's New</a>
-                <a href="/shop?category=accessories" data-link>Bags</a>
-                <a href="/accessories" data-link>Shoes</a>
+                <a href="/shop?category=bags" data-link>Bags</a>
+                <a href="/shop?category=shoes" data-link>Shoes</a>
             </nav>
         </section>
 
@@ -710,8 +710,8 @@ async function homePage() {
                     <nav>
                         <a href="/shop?gender=women&sort=newest" data-link>Women's What's New</a>
                         <a href="/shop?gender=men&sort=newest" data-link>Men's What's New</a>
-                        <a href="/shop?category=accessories" data-link>Bags</a>
-                        <a href="/accessories" data-link>Shoes</a>
+                        <a href="/shop?category=bags" data-link>Bags</a>
+                        <a href="/shop?category=shoes" data-link>Shoes</a>
                     </nav>
                 </aside>
                 <div class="home-hero-visual">
@@ -750,8 +750,8 @@ async function homePage() {
             <div class="home-category-grid">
                 ${homeCategoryCard("Women's", "/women", "/assets/images/official-category-women.jpg")}
                 ${homeCategoryCard("Men's", "/men", "/assets/images/official-category-men.jpg")}
-                ${homeCategoryCard("Bags", "/accessories", "/assets/images/official-category-bags.jpg")}
-                ${homeCategoryCard("Bottles", "/accessories", "/assets/images/official-category-bottles.jpg")}
+                ${homeCategoryCard("Bags", "/shop?category=bags", "/assets/images/official-category-bags.jpg")}
+                ${homeCategoryCard("Bottles", "/shop?category=water-bottles", "/assets/images/official-category-bottles.jpg")}
             </div>
         </section>
 
