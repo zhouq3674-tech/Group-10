@@ -3,7 +3,7 @@
 This workspace contains an educational, full-stack lululemon storefront replica for the IEMS5731 group project. It uses the UAE product response from `louisuy/lll-api-playground` as seed data and runs on Java 17, Spring Boot, Spring Data JPA, H2, and a responsive HTML/CSS/JavaScript frontend.
 
 The submitted code folder is [group10](./group10). The downloadable submission archive is
-[group10.zip](./group10.zip).
+[group10.zip](https://github.com/zhouq3674-tech/Group-10/releases/download/final-2026-12-06/group10.zip).
 
 ## Generative AI usage
 
@@ -16,7 +16,7 @@ references and detailed tool table are available in
 - [Implementation handoff / 实现交接文档](./report/IMPLEMENTATION_HANDOFF.md)
 - [Report draft](https://docs.google.com/document/d/1WZ5p9fq6DzkBOevWOEd-N0GnDsMdoDj_pfdR-awSgzM/edit?usp=sharing)
 - [Presentation slides](https://docs.google.com/presentation/d/12gG9eevTSJbxkNAiG3xtgB6UehvQQVRoBX2WwBx09JA/edit?usp=sharing)
-- [Download group10.zip](./group10.zip)
+- [Download group10.zip](https://github.com/zhouq3674-tech/Group-10/releases/download/final-2026-12-06/group10.zip)
 - [GitHub repository](https://github.com/zhouq3674-tech/Group-10)
 - [Manage repository access / 邀请协作者](https://github.com/zhouq3674-tech/Group-10/settings/access)
 
