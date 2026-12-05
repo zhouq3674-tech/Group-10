@@ -602,6 +602,25 @@ h4 {
     background: white;
 }
 
+.button-checkout {
+    color: white;
+    background: var(--red);
+    border-color: var(--red);
+}
+
+.button-checkout:hover {
+    color: white;
+    background: #a80f29;
+    border-color: #a80f29;
+}
+
+.button-checkout:disabled {
+    color: white;
+    background: #c77482;
+    border-color: #c77482;
+    cursor: wait;
+}
+
 .button-outline {
     background: transparent;
 }

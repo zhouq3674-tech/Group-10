@@ -613,7 +613,7 @@ function renderBag() {
                 <span>Subtotal</span>
                 <span>${money(state.cart.subtotal)}</span>
             </div>
-            <a class="button-dark button-wide" href="/checkout" data-link data-action="close-overlays">Checkout</a>
+            <a class="button-dark button-checkout button-wide" href="/checkout" data-link data-action="close-overlays">Checkout</a>
             <a class="button-outline button-wide" style="margin-top:8px" href="/cart" data-link data-action="close-overlays">View bag</a>
         `;
     }
@@ -1844,8 +1844,8 @@ function cartLine(line) {
 
 function orderSummary(buttonText = "Continue to checkout", link = false) {
     const action = link
-        ? `<a class="button-dark button-wide" href="/checkout" data-link>${buttonText}</a>`
-        : `<button class="button-dark button-wide" type="submit">${buttonText}</button>`;
+        ? `<a class="button-dark button-checkout button-wide" href="/checkout" data-link>${buttonText}</a>`
+        : `<button class="button-dark button-checkout button-wide" type="submit">${buttonText}</button>`;
     return `
         <aside class="order-summary">
             <h2>Order summary</h2>
