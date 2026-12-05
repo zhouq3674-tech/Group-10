@@ -2550,6 +2550,34 @@ h4 {
     margin-top: 3px;
 }
 
+.order-status-form {
+    max-width: 720px;
+    margin-top: 26px;
+    display: grid;
+    gap: 9px;
+}
+
+.order-status-form label {
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.order-status-form input {
+    min-height: 50px;
+    padding: 11px 13px;
+    border: 1px solid var(--ink);
+    background: white;
+}
+
+.order-status-form button {
+    margin-top: 12px;
+}
+
+.order-status-form.compact {
+    margin-top: 18px;
+}
+
 .checkout-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 390px;

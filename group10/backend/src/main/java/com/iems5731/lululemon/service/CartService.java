@@ -164,8 +164,17 @@ public class CartService {
 
     @Transactional(readOnly = true)
     public OrderDto getOrder(String orderNumber) {
-        return toOrderDto(orderRepository.findById(orderNumber)
-                .orElseThrow(() -> new NoSuchElementException("Order not found: " + orderNumber)));
+        return getOrder(orderNumber, null);
+    }
+
+    @Transactional(readOnly = true)
+    public OrderDto getOrder(String orderNumber, String email) {
+        CustomerOrder order = orderRepository.findById(orderNumber)
+                .orElseThrow(() -> new NoSuchElementException("Order not found: " + orderNumber));
+        if (email != null && !email.isBlank() && !order.getEmail().equalsIgnoreCase(email.trim())) {
+            throw new NoSuchElementException("Order not found: " + orderNumber);
+        }
+        return toOrderDto(order);
     }
 
     @Transactional(readOnly = true)

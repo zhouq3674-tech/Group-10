@@ -189,7 +189,8 @@ export const api = {
             body: JSON.stringify(payload)
         });
     },
-    order(orderNumber) {
-        return request(`/api/orders/${encodeURIComponent(orderNumber)}`);
+    order(orderNumber, email) {
+        const query = email ? `?${new URLSearchParams({email})}` : "";
+        return request(`/api/orders/${encodeURIComponent(orderNumber)}${query}`);
     }
 };

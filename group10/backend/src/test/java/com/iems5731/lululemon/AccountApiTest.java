@@ -157,10 +157,15 @@ class AccountApiTest {
         String guest = checkout(null);
 
         assertThat(orderRepository.findById(guest).orElseThrow().getMember()).isNull();
-        // Guest order lookup by number is unchanged.
+        // Guest order lookup remains backward compatible without email, and validates email when supplied.
         mockMvc.perform(get("/api/orders/{n}", guest))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.orderNumber", is(guest)));
+        mockMvc.perform(get("/api/orders/{n}", guest).param("email", "buyer@example.com"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.orderNumber", is(guest)));
+        mockMvc.perform(get("/api/orders/{n}", guest).param("email", "wrong@example.com"))
+                .andExpect(status().isNotFound());
 
         String body = mockMvc.perform(get("/api/account/orders").header(HttpHeaders.AUTHORIZATION, alice))
                 .andExpect(status().isOk())

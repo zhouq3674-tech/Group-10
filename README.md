@@ -52,7 +52,7 @@ requires Java and can be started from `group10/backend` with `./mvnw spring-boot
 - Transactional stock reservation that prevents negative inventory and rolls back the complete order on conflict
 - Delivery threshold progress and free-shipping calculation
 - Two-step Delivery/Payment checkout with guest checkout, member/default-address prefill, and persistent order records
-- Order confirmation, guest order lookup, and member order history
+- Order confirmation, email-validated guest order lookup, and member order history
 - Sandbox Visa/Alipay/WeChat payment UI with a QR-accessible anti-phishing tracking demonstration
 - Account, store locator, wish list, and help pages
 - Mobile navigation, responsive product grids, keyboard search shortcut, and accessible focus states

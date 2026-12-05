@@ -2294,7 +2294,8 @@ function showScamReveal(orderNumber) {
 async function orderPage(orderNumber) {
     pageTitle("Order confirmed");
     setLoading();
-    const order = await api.order(decodeURIComponent(orderNumber));
+    const email = new URLSearchParams(location.search).get("email");
+    const order = await api.order(decodeURIComponent(orderNumber), email);
     setMain(`
         <section class="confirmation">
             <div class="confirmation-mark">${ICONS.check}</div>
@@ -2336,11 +2337,13 @@ function orderStatusPage() {
         <section class="content-page">
             <p class="eyebrow">Guest or member order</p>
             <h1>Track an order</h1>
-            <p>Enter the order number from your confirmation screen.</p>
+            <p>Enter the order number and email address from your confirmation screen.</p>
             <form id="order-lookup-form" class="order-status-form">
-                <label class="sr-only" for="order-status-number">Order number</label>
+                <label for="order-status-number">Order Number</label>
                 <input id="order-status-number" name="orderNumber" placeholder="LULU-YYYYMMDD-00000" required>
-                <button class="button-dark" type="submit">Track order</button>
+                <label for="order-status-email">Email Address</label>
+                <input id="order-status-email" name="email" type="email" autocomplete="email" required>
+                <button class="button-checkout" type="submit">Track order</button>
             </form>
         </section>
     `);
@@ -2451,9 +2454,12 @@ async function accountPage() {
                     <div style="margin-top:32px;padding-top:25px;border-top:1px solid var(--line)">
                         <h3>Order status</h3>
                         <p>Have a guest order number? Enter it to see its current status.</p>
-                        <form id="order-lookup-form" style="grid-template-columns:1fr auto">
-                            <input name="orderNumber" aria-label="Order number" placeholder="LULU-YYYYMMDD-00000" required>
-                            <button class="button-outline" type="submit">Track</button>
+                        <form id="order-lookup-form" class="order-status-form compact">
+                            <label for="account-order-number">Order Number</label>
+                            <input id="account-order-number" name="orderNumber" placeholder="LULU-YYYYMMDD-00000" required>
+                            <label for="account-order-email">Email Address</label>
+                            <input id="account-order-email" name="email" type="email" autocomplete="email" required>
+                            <button class="button-checkout" type="submit">Track</button>
                         </form>
                     </div>
                 </div>
@@ -3256,8 +3262,10 @@ document.addEventListener("submit", event => {
         submitAuth(form, "register");
     } else if (form.id === "order-lookup-form") {
         event.preventDefault();
-        const orderNumber = new FormData(form).get("orderNumber");
-        navigate(`/order/${encodeURIComponent(orderNumber)}`);
+        const data = new FormData(form);
+        const orderNumber = data.get("orderNumber")?.trim();
+        const email = data.get("email")?.trim();
+        navigate(`/order/${encodeURIComponent(orderNumber)}?email=${encodeURIComponent(email)}`);
     } else if (form.id === "address-form") {
         event.preventDefault();
         saveAddress(form);
