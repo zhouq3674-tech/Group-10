@@ -5,6 +5,12 @@ This workspace contains an educational, full-stack lululemon storefront replica 
 The submitted code folder is [group10](./group10). The downloadable submission archive is
 [group10.zip](./group10.zip).
 
+## Generative AI usage
+
+The complete AI declaration and verification record is in [AI_USAGE.md](./AI_USAGE.md). The course-facing
+references and detailed tool table are available in
+[report/IEMS5731_Group10_References_and_AI_Usage.md](./report/IEMS5731_Group10_References_and_AI_Usage.md).
+
 ## Group working files
 
 - [Implementation handoff / 实现交接文档](./report/IMPLEMENTATION_HANDOFF.md)
@@ -21,8 +27,9 @@ owner must open **Manage access**, click **Add people**, enter each member's Git
 and assign the **Write** role. Members then accept the GitHub invitation. A member without write access
 can still edit in a fork and open a pull request.
 
-This project has no maintained public demo URL. Every member should download the latest `group10.zip`,
-unzip it, and run the Spring Boot backend locally.
+The public project hub is [https://zhouq3674-tech.github.io/Group-10/](https://zhouq3674-tech.github.io/Group-10/).
+It contains the latest screenshots and local-run instructions. The complete interactive application
+requires Java and can be started from `group10/backend` with `./mvnw spring-boot:run`.
 
 ## What is implemented
 
@@ -68,7 +75,7 @@ Open [http://localhost:8080](http://localhost:8080).
 
 The campaign page is available at [http://localhost:8080/sale](http://localhost:8080/sale).
 
-## Local group testing
+## Local and shared group testing
 
 Each member runs the application on their own machine before 6 December:
 
@@ -77,7 +84,16 @@ Each member runs the application on their own machine before 6 December:
 3. Run `./mvnw spring-boot:run`.
 4. Open `http://localhost:8080`.
 
-Keep the complete Java application and database local. There is no maintained shared demo address.
+For a temporary public preview, run:
+
+```bash
+cloudflared tunnel --url http://127.0.0.1:8080 --no-autoupdate
+```
+
+Share the generated `https://...trycloudflare.com` URL while the backend and tunnel remain running.
+The URL changes after the tunnel restarts. A persistent Render service can use the included
+`group10/Dockerfile`; deployment is intentionally left to the repository owner because it requires an
+external hosting account.
 
 Email verification defaults to local demo mode, which displays the short-lived code in the UI and logs
 it on the server. Real SMTP delivery is optional and uses an explicitly identified `IEMS Group 10`
@@ -127,7 +143,7 @@ cd group10/backend
 ./mvnw test
 ```
 
-The 21-test integration suite verifies catalog import, exact filter labels and counts, multi-value filtering, authentication and token
+The 27-test integration suite verifies catalog import, exact filter labels and counts, multi-value filtering, authentication and token
 rejection, member wish lists, delivery addresses, member order isolation, review rules, verified
 purchases, promotion and regular pricing modes, colour-specific image data, stock decrementing,
 insufficient-stock rollback, email verification, guest checkout, and order lookup.

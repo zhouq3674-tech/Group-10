@@ -1,4 +1,4 @@
-import {api, clearAuthSession, getAuthSession} from "./api.js?v=20261125ad";
+import {api, clearAuthSession, getAuthSession} from "./api.js?v=20261205home3";
 import {
     ICONS,
     escapeHtml,
@@ -8,15 +8,15 @@ import {
     productCard,
     safeImage,
     skeletonGrid
-} from "./ui.js?v=20261125an";
+} from "./ui.js?v=20261205home3";
 
 const WISHLIST_KEY = "lululemon-clone-wishlist";
 const PAYMENT_UNLOCK_KEY = "lululemon-demo-payment-unlocked";
 const MARKETING_DISMISSED_KEY = "lululemon-demo-marketing-dismissed-v2";
 const ANNOUNCEMENTS = [
-    "Free delivery on orders above AED 500",
-    "New season essentials are here",
-    "Free returns within 30 days"
+    "Free Delivery on Orders Above AED 500",
+    "Get 10% Off Your First Online Order | Code: HELLO10. T&Cs Apply.",
+    "Click & Collect from lululemon Mall of the Emirates & Dubai Mall Stores"
 ];
 const STORES = [
     {
@@ -456,7 +456,7 @@ function showMarketingToast() {
         return;
     }
     const toast = document.querySelector("#marketing-toast");
-    window.setTimeout(() => toast?.classList.add("visible"), 1400);
+    window.setTimeout(() => toast?.classList.add("visible"), 7000);
 }
 
 function dismissMarketingToast(remember = true) {
@@ -671,89 +671,156 @@ function syncWishButtons() {
 async function homePage() {
     pageTitle("Technical athletic apparel");
     setLoading();
-    const [women, men, features, all] = await Promise.all([
+    const [women, men, features, all, womenSale, menSale] = await Promise.all([
         api.products({gender: "women", sort: "newest", pageSize: 8}),
         api.products({gender: "men", sort: "featured", pageSize: 8}),
         api.products({category: "womens-leggings", sort: "featured", pageSize: 4}),
-        api.products({sort: "newest", pageSize: 4})
+        api.products({sort: "newest", pageSize: 4}),
+        api.products({gender: "women", sale: true, sort: "featured", pageSize: 4}),
+        api.products({gender: "men", sale: true, sort: "featured", pageSize: 4})
     ]);
-    rememberProducts([...women.products, ...men.products, ...features.products, ...all.products]);
-
-    const heroProduct = women.products[0] || all.products[0];
-    const womanImage = women.products[1]?.imageUrl || heroProduct?.imageUrl;
-    const manImage = men.products[1]?.imageUrl || men.products[0]?.imageUrl;
-    const accessoryImage = all.products.find(product => product.category === "Accessories")?.imageUrl
-        || all.products[0]?.imageUrl;
+    rememberProducts([
+        ...women.products,
+        ...men.products,
+        ...features.products,
+        ...all.products,
+        ...womenSale.products,
+        ...menSale.products
+    ]);
 
     setMain(`
-        <section class="hero">
-            <div class="hero-media">
-                <img src="${escapeHtml(safeImage(heroProduct?.imageUrl))}" alt="New lululemon collection">
-            </div>
-            <div class="hero-copy">
-                <p class="eyebrow">The winter edit</p>
-                <h1>Move through<br>the season.</h1>
-                <p>Layers that work together, designed for warmth without the weight.</p>
-                <a class="button-dark" href="/shop?sort=newest" data-link>Shop new arrivals</a>
-            </div>
+        <section class="mobile-home-tools" aria-label="Mobile shopping shortcuts">
+            <form class="mobile-home-search" id="mobile-header-search-form" role="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+                <label class="sr-only" for="mobile-header-search-input">Search products</label>
+                <input id="mobile-header-search-input" name="q" type="search" autocomplete="off" placeholder="Search">
+            </form>
+            <nav class="mobile-quick-links" aria-label="Featured shops">
+                <a href="/shop?gender=women&sort=newest" data-link>Women's What's New</a>
+                <a href="/shop?gender=men&sort=newest" data-link>Men's What's New</a>
+                <a href="/shop?category=accessories" data-link>Bags</a>
+                <a href="/accessories" data-link>Shoes</a>
+            </nav>
         </section>
 
-        <section class="section">
-            <div class="section-heading">
-                <h2>Find your feel</h2>
-                <a href="/shop" data-link>Shop all</a>
-            </div>
-            <div class="category-grid">
-                ${categoryCard("Women", "Train, run and recover in pieces that move with you.", "/women", womanImage)}
-                ${categoryCard("Men", "Technical layers built for the work and the warm-down.", "/men", manImage)}
-                ${categoryCard("Accessories", "The finishing details for every kind of day.", "/accessories", accessoryImage)}
-            </div>
-        </section>
-
-        ${productSection("Just in: women", "Fresh movement essentials.", "/shop?gender=women&sort=newest", women.products, "four")}
-
-        <section class="editorial-split">
-            <img src="${escapeHtml(safeImage(men.products[2]?.alternateImageUrl || manImage))}" alt="Men's training collection">
-            <div class="editorial-copy">
-                <p class="eyebrow">Built to work</p>
-                <h2>Every mile. Every rep. Every day.</h2>
-                <p>Discover technical apparel that supports the way you train, from first stretch to final cool-down.</p>
-                <a class="button-outline" href="/shop?gender=men&activity=training" data-link>Shop men's training</a>
-            </div>
-        </section>
-
-        ${productSection("Trending now", "The pieces everyone is moving in.", "/shop?sort=featured", all.products, "four")}
-
-        <section class="section section-dark">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow" style="color:#aaa">Made for feeling your best</p>
-                    <h2>Your practice starts here.</h2>
+        <section class="home-editorial">
+            <div class="home-hero-layout">
+                <aside class="home-hero-shopnav" aria-label="Featured collections">
+                    <p class="home-hero-wordmark">lululemon</p>
+                    <nav>
+                        <a href="/shop?gender=women&sort=newest" data-link>Women's What's New</a>
+                        <a href="/shop?gender=men&sort=newest" data-link>Men's What's New</a>
+                        <a href="/shop?category=accessories" data-link>Bags</a>
+                        <a href="/accessories" data-link>Shoes</a>
+                    </nav>
+                </aside>
+                <div class="home-hero-visual">
+                    <img src="/assets/images/official-home-hero.webp" alt="Drive fall forward campaign">
+                    <div class="home-hero-actions">
+                        <a class="home-hero-action" href="/shop?gender=women&sort=newest" data-link>SHOP WOMEN'S FALL EDIT</a>
+                        <a class="home-hero-action" href="/shop?gender=men&sort=newest" data-link>SHOP MEN'S FALL EDIT</a>
+                    </div>
                 </div>
-                <a href="/shop?activity=yoga" data-link>Explore yoga</a>
             </div>
-            <div class="product-grid three">
-                ${features.products.slice(0, 3).map(product => productCard(product, state.wishlist)).join("")}
+            <div class="home-hero-caption">
+                <h1>Drive fall forward.</h1>
+                <p>High-performing layers outsmart every twist and weather turn.</p>
             </div>
         </section>
 
-        ${productSection("Men's new arrivals", "Training-day essentials, considered.", "/shop?gender=men&sort=newest", men.products, "four")}
+        <section class="home-finds">
+            <h2>Finds worth moving for.</h2>
+            <div class="home-product-tabs" role="tablist" aria-label="Sale edits">
+                <button class="active" type="button" role="tab" aria-selected="true"
+                        data-action="home-product-tab" data-tab="women">WOMEN'S STYLES FOR LESS</button>
+                <button type="button" role="tab" aria-selected="false"
+                        data-action="home-product-tab" data-tab="men">MEN'S STYLES FOR LESS</button>
+            </div>
+            <div class="home-product-panel" data-home-panel="women">
+                <div class="product-grid">${womenSale.products.map(product => productCard(product, state.wishlist)).join("")}</div>
+            </div>
+            <div class="home-product-panel" data-home-panel="men" hidden>
+                <div class="product-grid">${menSale.products.map(product => productCard(product, state.wishlist)).join("")}</div>
+            </div>
+            <a class="button-outline home-shop-now" href="/sale" data-link>SHOP NOW</a>
+        </section>
+
+        <section class="home-category-section">
+            <h2>Shop by categories</h2>
+            <div class="home-category-grid">
+                ${homeCategoryCard("Women's", "/women", "/assets/images/official-category-women.jpg")}
+                ${homeCategoryCard("Men's", "/men", "/assets/images/official-category-men.jpg")}
+                ${homeCategoryCard("Bags", "/accessories", "/assets/images/official-category-bags.jpg")}
+                ${homeCategoryCard("Bottles", "/accessories", "/assets/images/official-category-bottles.jpg")}
+            </div>
+        </section>
+
+        <section class="home-run-section">
+            <a class="home-run-card" href="/shop?gender=women&activity=running" data-link>
+                <img src="/assets/images/official-run-women.jpg" alt="Women's running collection">
+                <div>
+                    <h2>Chase your boldest ambitions.</h2>
+                    <p>Our running gear leads the pack with airy construction and standout designs.</p>
+                    <span class="button-outline">SHOP WOMEN'S RUN</span>
+                </div>
+            </a>
+            <a class="home-run-card" href="/shop?gender=men&activity=running" data-link>
+                <img src="/assets/images/official-run-men.jpg" alt="Men's running collection">
+                <div>
+                    <h2>Ready for the long run.</h2>
+                    <p>Designed to feel light and stay secure—Our gear keeps you moving without distraction.</p>
+                    <span class="button-outline">SHOP MEN'S RUN</span>
+                </div>
+            </a>
+        </section>
+
+        <section class="home-icons">
+            <h2>Meet the icons.</h2>
+            <div class="home-icon-carousel">
+                <button class="home-carousel-arrow previous" type="button" aria-label="Previous products"
+                        data-action="home-carousel-scroll" data-direction="-1">&#8249;</button>
+                <div class="product-grid" data-home-carousel>
+                    ${features.products.map(product => productCard(product, state.wishlist)).join("")}
+                </div>
+                <button class="home-carousel-arrow next" type="button" aria-label="Next products"
+                        data-action="home-carousel-scroll" data-direction="1">&#8250;</button>
+            </div>
+        </section>
     `);
     syncWishButtons();
 }
 
-function categoryCard(title, copy, href, image) {
+function homeCategoryCard(title, href, image) {
     return `
-        <a class="category-card" href="${href}" data-link>
+        <a class="home-category-card" href="${href}" data-link>
             <img src="${escapeHtml(safeImage(image))}" alt="${escapeHtml(title)} collection"
                  onerror="this.onerror=null;this.src='/assets/images/placeholder.svg'">
-            <div class="category-card-content">
-                <h3>${escapeHtml(title)}</h3>
-                <p>${escapeHtml(copy)}</p>
-                <span class="text-link-light">Shop now</span>
-            </div>
+            <h3>${escapeHtml(title)}</h3>
         </a>
     `;
+}
+
+function switchHomeProductTab(tab) {
+    document.querySelectorAll("[data-action='home-product-tab']").forEach(button => {
+        const active = button.dataset.tab === tab;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-selected", String(active));
+    });
+    document.querySelectorAll("[data-home-panel]").forEach(panel => {
+        panel.hidden = panel.dataset.homePanel !== tab;
+    });
+}
+
+function scrollHomeCarousel(button) {
+    const track = button.closest(".home-icon-carousel")?.querySelector("[data-home-carousel]");
+    if (!track) {
+        return;
+    }
+    const direction = Number(button.dataset.direction || 1);
+    track.scrollBy({
+        left: direction * Math.max(280, track.clientWidth * 0.72),
+        behavior: "smooth"
+    });
 }
 
 function productSection(title, subtitle, href, products, columns = "four") {
@@ -784,6 +851,8 @@ async function listingPage(defaultGender = "", forcedCategory = "") {
     const activities = query.getAll("activity");
     const colors = query.getAll("color");
     const sizes = query.getAll("size");
+    const minPrice = query.get("minPrice") || "";
+    const maxPrice = query.get("maxPrice") || "";
     const sort = query.get("sort") || "featured";
     const q = query.get("q") || "";
     const page = Number(query.get("page") || 0);
@@ -799,6 +868,8 @@ async function listingPage(defaultGender = "", forcedCategory = "") {
         activity: activities,
         color: colors,
         size: sizes,
+        minPrice,
+        maxPrice,
         sort,
         q,
         page,
@@ -812,6 +883,8 @@ async function listingPage(defaultGender = "", forcedCategory = "") {
             activity: activities,
             color: colors,
             size: sizes,
+            minPrice,
+            maxPrice,
             q
         })
     ]);
@@ -820,30 +893,44 @@ async function listingPage(defaultGender = "", forcedCategory = "") {
     }
     rememberProducts(catalog.products);
     const checked = {category: categories, activity: activities, color: colors, size: sizes};
+    const activeFilterCount = categories.length + activities.length + colors.length + sizes.length
+        + (minPrice ? 1 : 0) + (maxPrice ? 1 : 0);
     setMain(`
-        <div class="container">
+        <div class="container listing-page-shell">
             ${pageBackLink("/")}
             <nav class="breadcrumbs" aria-label="Breadcrumb">
                 <a href="/" data-link>Home</a><span>/</span>
                 <span>${escapeHtml(title)}</span>
             </nav>
+            <h1 class="listing-title">${escapeHtml(title)}</h1>
             <div class="listing-layout">
                 <aside class="filters-panel" aria-label="Product filters">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:25px">
-                        <strong style="font-size:16px">Filters</strong>
-                        <button class="clear-filters" type="button" data-action="clear-filters">Clear all</button>
+                    <div class="filter-panel-heading">
+                        <strong>Filters</strong>
+                        <span>−</span>
                     </div>
+                    <p class="filter-state">${activeFilterCount ? `${activeFilterCount} filters applied` : "No filters applied"}</p>
+                    ${activeFilterCount
+                        ? `<button class="clear-filters" type="button" data-action="clear-filters">Clear all</button>`
+                        : ""}
                     ${filters.map(group => filterGroup(group, checked[group.key])).join("")}
+                    <details class="filter-group" ${minPrice || maxPrice ? "open" : ""}>
+                        <summary>Price</summary>
+                        <form class="listing-price-form" id="listing-price-form">
+                            <label>Min <input name="minPrice" type="number" min="0" step="1" value="${escapeHtml(minPrice)}" placeholder="AED"></label>
+                            <label>Max <input name="maxPrice" type="number" min="0" step="1" value="${escapeHtml(maxPrice)}" placeholder="AED"></label>
+                            <button class="button-outline" type="submit">Apply price</button>
+                        </form>
+                    </details>
                     <button class="button-dark button-wide" type="button" data-action="close-overlays">View ${catalog.total} results</button>
                 </aside>
                 <div>
-                    <div class="listing-header">
-                        <div>
-                            <h1>${escapeHtml(title)}</h1>
-                            <p class="result-count">${catalog.total} ${catalog.total === 1 ? "item" : "items"}</p>
-                        </div>
-                        <div style="display:flex;gap:8px;align-items:center">
-                            <button class="filter-mobile-button" type="button" data-action="open-filters">${ICONS.sliders} Filter</button>
+                    <p class="listing-intro">Shop technical apparel designed to support the way you move, train and recover.</p>
+                    <div class="listing-toolbar">
+                        <button class="filter-mobile-button" type="button" data-action="open-filters">${ICONS.sliders} Filter</button>
+                        <strong class="listing-product-count">${catalog.total} products</strong>
+                        <div class="listing-sort">
+                            <span>Sort By</span>
                             <label class="sr-only" for="sort-list">Sort products</label>
                             <select class="sort-select" id="sort-list" data-action="sort-products">
                                 ${sortOption("featured", "Featured", sort)}
@@ -854,7 +941,7 @@ async function listingPage(defaultGender = "", forcedCategory = "") {
                             </select>
                         </div>
                     </div>
-                    ${activeFilterChips(checked)}
+                    ${activeFilterChips({...checked, minPrice: [minPrice], maxPrice: [maxPrice]})}
                     ${catalog.products.length
                         ? `<div class="product-grid">${catalog.products.map(product => productCard(product, state.wishlist, colors)).join("")}</div>`
                         : `<div class="empty-state"><h2>No products found</h2><p>Try a different filter or search term.</p><button class="button-outline" data-action="clear-filters">Clear filters</button></div>`}
@@ -1043,8 +1130,8 @@ function titleCase(value) {
 function filterGroup(group, selected = []) {
     const selectedValues = new Set(Array.isArray(selected) ? selected : [selected]);
     return `
-        <section class="filter-group">
-            <h3>${escapeHtml(group.label)}</h3>
+        <details class="filter-group" ${selectedValues.size ? "open" : ""}>
+            <summary>${escapeHtml(group.label)}</summary>
             <div class="filter-options">
                 ${group.options.map(option => `
                     <label class="filter-option">
@@ -1060,7 +1147,7 @@ function filterGroup(group, selected = []) {
                     </label>
                 `).join("")}
             </div>
-        </section>
+        </details>
     `;
 }
 
@@ -2811,6 +2898,10 @@ document.addEventListener("click", async event => {
         const carousel = document.querySelector("#newsletter-carousel");
         carousel?.scrollIntoView({behavior: "smooth", block: "center"});
         document.querySelector("#newsletter-email")?.focus({preventScroll: true});
+    } else if (action === "home-product-tab") {
+        switchHomeProductTab(actionTarget.dataset.tab);
+    } else if (action === "home-carousel-scroll") {
+        scrollHomeCarousel(actionTarget);
     } else if (action === "dismiss-marketing") {
         dismissMarketingToast();
     } else if (action === "close-overlays") {
@@ -2983,6 +3074,12 @@ document.addEventListener("submit", event => {
         if (query) {
             navigate(`/shop?q=${encodeURIComponent(query)}`);
         }
+    } else if (form.id === "mobile-header-search-form") {
+        event.preventDefault();
+        const query = document.querySelector("#mobile-header-search-input").value.trim();
+        if (query) {
+            navigate(`/shop?q=${encodeURIComponent(query)}`);
+        }
     } else if (form.id === "newsletter-form") {
         event.preventDefault();
         const email = new FormData(form).get("newsletter-email")?.trim();
@@ -3022,7 +3119,7 @@ document.addEventListener("submit", event => {
     } else if (form.id === "review-form") {
         event.preventDefault();
         submitReview(form);
-    } else if (form.id === "sale-price-form") {
+    } else if (form.id === "sale-price-form" || form.id === "listing-price-form") {
         event.preventDefault();
         const data = new FormData(form);
         const params = new URLSearchParams(location.search);

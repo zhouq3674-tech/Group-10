@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="IEMS5731 Group 10 lululemon UAE storefront project">
+  <title>IEMS5731 Group 10 | lululemon UAE</title>
+  <style>
+    :root {
+      --ink: #111;
+      --muted: #676767;
+      --line: #dedede;
+      --soft: #f5f5f3;
+      --red: #d31334;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .shell { width: min(1240px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(12px);
+    }
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 13px; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, .82fr) minmax(420px, 1.18fr);
+      gap: 54px;
+      align-items: center;
+      padding: 74px 0 82px;
+    }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(54px, 7.6vw, 104px);
+      font-weight: 500;
+      letter-spacing: -.06em;
+      line-height: .91;
+    }
+    .lead { max-width: 560px; margin: 28px 0 0; color: var(--muted); font-size: 19px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    .button {
+      min-height: 48px;
+      padding: 0 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .button.primary { color: #fff; background: var(--ink); }
+    .button:hover { color: #fff; background: var(--red); border-color: var(--red); }
+    .hero-media { border: 1px solid var(--line); background: var(--soft); }
+    .hero-media img { width: 100%; height: auto; }
+    .status {
+      margin-top: 26px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 12px;
+      border-left: 4px solid var(--red);
+      background: #fff6f7;
+      color: #4a3034;
+      font-size: 13px;
+    }
+    section { padding: 76px 0; border-top: 1px solid var(--line); }
+    .section-head {
+      margin-bottom: 34px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 480px);
+      gap: 40px;
+      align-items: end;
+    }
+    h2 { margin: 0; font-size: clamp(34px, 5vw, 62px); font-weight: 500; letter-spacing: -.04em; line-height: 1; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+    .card { grid-column: span 4; padding: 24px; border: 1px solid var(--line); background: #fff; }
+    .card h3 { margin: 0 0 10px; font-size: 21px; }
+    .card p, .card li { color: var(--muted); font-size: 14px; }
+    .gallery { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; }
+    .gallery figure { margin: 0; }
+    .gallery img { width: 100%; border: 1px solid var(--line); }
+    figcaption { margin-top: 9px; color: var(--muted); font-size: 12px; }
+    .wide { grid-column: span 6; }
+    pre {
+      margin: 20px 0 0;
+      padding: 18px;
+      overflow-x: auto;
+      color: #fff;
+      background: #171717;
+      font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 850px) {
+      .nav { align-items: flex-start; padding: 18px 0; }
+      .nav-links { justify-content: flex-end; gap: 14px; }
+      .hero, .section-head, .gallery { grid-template-columns: 1fr; }
+      .hero { padding-top: 48px; }
+      .card, .wide { grid-column: span 12; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell nav">
+      <div class="brand">IEMS5731 · Group 10</div>
+      <nav class="nav-links" aria-label="Project links">
+        <a href="#demo">Demo</a>
+        <a href="#implementation">Implementation</a>
+        <a href="#ai">AI Usage</a>
+        <a href="https://github.com/zhouq3674-tech/Group-10">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" style="border-top:0">
+      <div>
+        <p class="eyebrow">IEMS5731 · The Art of Deception</p>
+        <h1>lululemon UAE Storefront</h1>
+        <p class="lead">A Java 17 and Spring Boot educational storefront replica with catalogue filtering, product variants, inventory-aware cart behaviour, member services, simulated payment and an anti-phishing reveal.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/zhouq3674-tech/Group-10">View source</a>
+          <a class="button" href="https://github.com/zhouq3674-tech/Group-10/raw/main/group10.zip">Download ZIP</a>
+          <a class="button" href="https://docs.google.com/document/d/1K19y5wqMt3V3pG8HUW8hWnt9F3Ipc9oZ9T4Z_4KUjjs/edit?usp=sharing">Report</a>
+        </div>
+        <div class="status">
+          <strong>Interactive demo:</strong>
+          <span>The complete Spring Boot application runs locally at <code>http://localhost:8080</code>. This GitHub Pages site is the stable project showcase and does not emulate the Java backend.</span>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <img src="./assets/home-desktop.png" alt="lululemon UAE replica home page">
+      </figure>
+    </section>
+
+    <section id="demo">
+      <div class="section-head">
+        <h2>Latest visual comparison</h2>
+        <p>The home page was updated against the official UAE storefront at the same desktop viewport, with a separate mobile composition for the search row, shortcut navigation and campaign hero.</p>
+      </div>
+      <div class="gallery">
+        <figure>
+          <img src="./assets/home-comparison.png" alt="Updated home page compared with the official site">
+          <figcaption>Desktop replica and official reference, `1440×900`.</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/home-mobile.png" alt="Mobile lululemon replica home page">
+          <figcaption>Mobile storefront at `390×844`.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="implementation">
+      <div class="section-head">
+        <h2>Implemented system</h2>
+        <p>The storefront and API ship in one Spring Boot process, so a fresh checkout can be built and run with Maven.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Catalogue and search</h3>
+          <p>915 products, multi-select filters, keyword search, sorting and pagination. Colour and size constraints apply to the same variant.</p>
+          <img src="./assets/women.png" alt="Women product listing" loading="lazy">
+        </article>
+        <article class="card">
+          <h3>Product and inventory</h3>
+          <p>Colour galleries, selectable sizes, visible stock, Quick Shop and transactional checkout validation.</p>
+          <img src="./assets/product.png" alt="Product detail page" loading="lazy">
+        </article>
+        <article class="card">
+          <h3>Mobile navigation</h3>
+          <p>Responsive category navigation, account actions and a search-first mobile header.</p>
+          <img src="./assets/mobile-navigation.png" alt="Mobile navigation drawer" loading="lazy">
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Run locally</h2>
+        <p>Java 17 and internet access for product images are required. Do not open the HTML file directly because the frontend needs the Spring Boot API.</p>
+      </div>
+      <pre>git clone https://github.com/zhouq3674-tech/Group-10.git
+cd Group-10/group10/backend
+./mvnw spring-boot:run</pre>
+      <pre>cd Group-10/group10/backend
+./mvnw test</pre>
+      <p>After startup, open <a href="http://localhost:8080"><strong>http://localhost:8080</strong></a>.</p>
+    </section>
+
+    <section id="ai">
+      <div class="section-head">
+        <h2>AI usage and controls</h2>
+        <p>The project used AI for implementation, review and documentation. The group remains responsible for the submitted result.</p>
+      </div>
+      <div class="grid">
+        <article class="card wide">
+          <h3>Verification</h3>
+          <p>27 automated backend tests passed. Browser walkthroughs covered payment simulation, registration, filters, variant selection, cart and mobile navigation.</p>
+        </article>
+        <article class="card wide">
+          <h3>Declaration</h3>
+          <p>Full tool, version and human-control details are listed in <a href="https://github.com/zhouq3674-tech/Group-10/blob/main/AI_USAGE.md">AI_USAGE.md</a>.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    Educational coursework only. Not affiliated with lululemon athletica. Product imagery and trademarks remain the property of their respective owners.
+  </footer>
+</body>
+</html>

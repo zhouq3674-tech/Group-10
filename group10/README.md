@@ -14,6 +14,10 @@ cd backend
 
 Open <http://localhost:8080>. This project uses local demonstration only; no public demo URL is maintained.
 
+The stable project showcase is
+<https://zhouq3674-tech.github.io/Group-10/>. The complete storefront requires the Java backend and
+must be run locally. See [AI_USAGE.md](./AI_USAGE.md) for the generative-AI declaration.
+
 The campaign page is <http://localhost:8080/sale>. Configure the campaign in
 `backend/src/main/resources/application.properties`:
 

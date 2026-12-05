@@ -7,19 +7,19 @@
     <meta name="description" content="An educational, high-fidelity lululemon storefront replica for IEMS5731.">
     <title>lululemon | Technical athletic apparel</title>
     <link rel="preconnect" href="https://images.lululemon.com">
-    <link rel="stylesheet" href="/assets/css/styles.css?v=20261125an">
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261205home3">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
 
     <div class="announcement-bar">
         <button class="announcement-arrow" type="button" aria-label="Previous announcement" data-announcement="-1">&#8249;</button>
-        <p id="announcement-text">Free delivery on orders above AED 500</p>
+        <p id="announcement-text">Free Delivery on Orders Above AED 500</p>
         <button class="announcement-arrow" type="button" aria-label="Next announcement" data-announcement="1">&#8250;</button>
     </div>
 
     <div class="utility-bar">
-        <a href="/order-status" data-link>Track order</a>
+        <a href="/order-status" data-link>Track Order</a>
         <a href="/stores" data-link>Stores</a>
         <button type="button" aria-label="Selected region United Arab Emirates">United Arab Emirates (AED)</button>
     </div>
@@ -30,9 +30,7 @@
         </button>
 
         <a class="brand" href="/" data-link aria-label="lululemon home">
-            <svg class="brand-mark" viewBox="0 0 118 30" role="img" aria-label="lululemon">
-                <text x="1" y="22">lululemon</text>
-            </svg>
+            <img class="brand-mark" src="/assets/images/lululemon-logo-black.svg" alt="lululemon">
         </a>
 
         <nav class="primary-nav" aria-label="Primary navigation">
@@ -99,11 +97,11 @@
             <button class="icon-button search-toggle" type="button" aria-label="Search" data-action="open-search">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
             </button>
-            <a class="header-account desktop-only" href="/account" data-link aria-label="Account">
+            <a class="header-account" href="/account" data-link aria-label="Account">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5.2 20c.5-4 2.8-6 6.8-6s6.3 2 6.8 6"/></svg>
-                <span id="header-account-label">Sign in</span>
+                <span id="header-account-label" class="account-label">Sign in</span>
             </a>
-            <a class="icon-button desktop-only" href="/wishlist" data-link aria-label="Wish list">
+            <a class="icon-button" href="/wishlist" data-link aria-label="Wish list">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 5.8a5.2 5.2 0 0 0-7.4 0L12 7.1l-1.3-1.3a5.2 5.2 0 0 0-7.4 7.4L12 22l8.7-8.8a5.2 5.2 0 0 0 0-7.4Z"/></svg>
             </a>
             <button class="icon-button bag-button" type="button" aria-label="Open shopping bag" data-action="open-bag">
@@ -275,24 +273,21 @@
 
     <aside class="mobile-menu" id="mobile-menu" aria-hidden="true" aria-label="Mobile menu">
         <div class="drawer-header">
-            <span class="mobile-menu-brand">lululemon</span>
+            <img class="mobile-menu-brand" src="/assets/images/lululemon-logo-black.svg" alt="lululemon">
             <button class="icon-button" type="button" aria-label="Close menu" data-action="close-overlays">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
             </button>
         </div>
-        <button class="mobile-menu-search" type="button" data-action="open-search">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
-            <span>Search products</span>
-        </button>
         <nav>
-            <a href="/women" data-link>Women</a>
-            <a href="/men" data-link>Men</a>
-            <a href="/accessories" data-link>Accessories</a>
-            <a class="mobile-sale-link" href="/sale" data-link>Feel-Good Friday</a>
-            <a href="/account" data-link>Account</a>
-            <a href="/wishlist" data-link>Wish list</a>
-            <a href="/order-status" data-link>Track order</a>
-            <a href="/stores" data-link>Find a store</a>
+            <a class="mobile-menu-category" href="/women" data-link>Womens</a>
+            <a class="mobile-menu-category" href="/men" data-link>Mens</a>
+            <a class="mobile-menu-category" href="/accessories" data-link>Accessories</a>
+            <a class="mobile-menu-login" href="/account" data-link>Login / Register</a>
+            <button class="mobile-menu-region" type="button">
+                <span>United Arab Emirates (AED)</span><b aria-hidden="true">+</b>
+            </button>
+            <a class="mobile-menu-link" href="/order-status" data-link>Track Order</a>
+            <a class="mobile-menu-link" href="/stores" data-link>Stores</a>
         </nav>
     </aside>
 
@@ -304,6 +299,6 @@
         <button class="marketing-toast-close" type="button" aria-label="Close marketing offer" data-action="dismiss-marketing">&times;</button>
     </aside>
     <script src="/assets/vendor/qrcode.min.js"></script>
-    <script type="module" src="/assets/js/app.js?v=20261125an"></script>
+    <script type="module" src="/assets/js/app.js?v=20261205home3"></script>
 </body>
 </html>

@@ -46,7 +46,7 @@ export function productCard(product, wishlist = [], preferredColor = "") {
     const orderedColors = preferred
         ? [preferred, ...(product.colors || []).filter(color => color.name !== preferred.name)]
         : product.colors || [];
-    const colors = orderedColors.slice(0, 5).map((color, index) => (
+    const colors = orderedColors.slice(0, 4).map((color, index) => (
         `<button class="color-dot ${color.name === activeColorName ? "active" : ""}" type="button"
                  style="--dot:${escapeHtml(color.hex)}" title="${escapeHtml(color.name)}"
                  aria-label="Show ${escapeHtml(color.name)}"
@@ -56,11 +56,11 @@ export function productCard(product, wishlist = [], preferredColor = "") {
                  data-swatch-image="${escapeHtml(color.imageUrl || product.imageUrl)}"
                  data-swatch-target="${escapeHtml(color.hex)}"></button>`
     )).join("") || "";
-    const remaining = orderedColors.length > 5
-        ? `<span class="color-more">+${orderedColors.length - 5}</span>`
+    const remaining = orderedColors.length > 4
+        ? `<span class="color-more">+${orderedColors.length - 4}</span>`
         : "";
     const badgeText = product.discountPercent > 0
-        ? `${product.discountPercent}% off`
+        ? "Sale"
         : product.badges?.split(",")[0];
     const badge = badgeText
         ? `<span class="product-badge">${escapeHtml(badgeText)}</span>`
