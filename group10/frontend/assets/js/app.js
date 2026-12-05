@@ -11,7 +11,6 @@ import {
 } from "./ui.js?v=20261206bagshoes";
 
 const WISHLIST_KEY = "lululemon-clone-wishlist";
-const PAYMENT_UNLOCK_KEY = "lululemon-demo-payment-unlocked";
 const MARKETING_DISMISSED_KEY = "lululemon-demo-marketing-dismissed-v2";
 const ANNOUNCEMENTS = [
     "Free Delivery on Orders Above AED 500",
@@ -145,17 +144,20 @@ const state = {
         total: 0,
         freeShippingRemaining: 500
     },
+    cartMutation: false,
     wishlist: readWishlist(),
     addresses: [],
     auth: getAuthSession(),
-    paymentUnlocked: localStorage.getItem(PAYMENT_UNLOCK_KEY) === "true",
     verificationEmail: null,
     paymentMethod: null,
+    checkoutStep: 1,
+    checkoutDraft: null,
     newsletterIndex: 0,
     newsletterTimer: null,
     currentProduct: null,
     selectedColor: null,
     selectedSize: null,
+    productQuantity: 1,
     quickProduct: null,
     quickColor: null,
     quickSize: null,
@@ -590,12 +592,16 @@ function bagLine(line) {
     `;
 }
 
-function renderBag() {
+function renderBag({added = false} = {}) {
     const bagLines = document.querySelector("#bag-lines");
     const footer = document.querySelector("#drawer-footer");
+    const title = document.querySelector("#bag-drawer-title");
     const message = document.querySelector("#shipping-message");
     const progress = document.querySelector("#shipping-progress");
     const lines = state.cart.lines || [];
+    if (title) {
+        title.textContent = added ? "Added to your bag" : "Your bag";
+    }
 
     if (!lines.length) {
         bagLines.innerHTML = `
@@ -609,12 +615,13 @@ function renderBag() {
     } else {
         bagLines.innerHTML = lines.map(bagLine).join("");
         footer.innerHTML = `
+            <p class="drawer-item-count">${state.cart.itemCount} ${state.cart.itemCount === 1 ? "item" : "items"} in your bag</p>
             <div class="drawer-total">
                 <span>Subtotal</span>
                 <span>${money(state.cart.subtotal)}</span>
             </div>
-            <a class="button-dark button-checkout button-wide" href="/checkout" data-link data-action="close-overlays">Checkout</a>
-            <a class="button-outline button-wide" style="margin-top:8px" href="/cart" data-link data-action="close-overlays">View bag</a>
+            <a class="button-dark button-checkout button-wide" href="/cart" data-link data-action="close-overlays">View bag &amp; checkout</a>
+            <button class="button-outline button-wide" style="margin-top:8px" type="button" data-action="close-overlays">Continue shopping</button>
         `;
     }
 
@@ -1242,6 +1249,7 @@ async function productPage(id) {
         ? requestedColor
         : product.variants[0]?.colorName || null;
     state.selectedSize = null;
+    state.productQuantity = 1;
     pageTitle(product.name);
 
     const colors = uniqueColors(product.variants);
@@ -1389,6 +1397,7 @@ async function selectProductColor(color, swatch) {
     }
     state.selectedColor = color;
     state.selectedSize = null;
+    state.productQuantity = 1;
     refreshVariants();
     gallery.innerHTML = productGallery(product, color);
     swatch.classList.remove("loading");
@@ -1400,6 +1409,7 @@ function variantSelectors(product, colors) {
     const colorVariants = product.variants.filter(variant => variant.colorName === state.selectedColor);
     const sizes = [...new Set(colorVariants.map(variant => variant.size))];
     const selectedVariant = colorVariants.find(variant => variant.size === state.selectedSize);
+    const maxQuantity = Math.min(selectedVariant?.stockQuantity || 10, 10);
     const stockMessage = !selectedVariant
         ? "Select a size to see availability"
         : selectedVariant.stockQuantity <= 5
@@ -1434,6 +1444,14 @@ function variantSelectors(product, colors) {
         </div>
         <button class="size-guide" type="button" data-action="show-size-guide">Size guide</button>
         <p class="stock-note ${selectedVariant && selectedVariant.stockQuantity <= 5 ? "low" : ""}">${escapeHtml(stockMessage)}</p>
+        <label class="product-quantity" for="product-quantity">
+            <span>Quantity</span>
+            <select id="product-quantity" data-product-quantity>
+                ${Array.from({length: maxQuantity}, (_, index) => index + 1).map(quantity => `
+                    <option value="${quantity}" ${quantity === state.productQuantity ? "selected" : ""}>${quantity}</option>
+                `).join("")}
+            </select>
+        </label>
     `;
 }
 
@@ -1448,7 +1466,9 @@ function refreshVariants() {
     registerImageSwatches(selectors);
     const button = document.querySelector("#add-to-bag");
     button.disabled = !state.selectedSize;
-    button.textContent = state.selectedSize ? "Add to bag" : "Select a size";
+    button.textContent = state.selectedSize
+        ? `ADD TO BAG - ${money(product.price, product.currency)}`
+        : "Select a size";
 }
 
 async function openQuickShop(productId, preferredColor = "") {
@@ -1532,7 +1552,7 @@ function renderQuickShop() {
                 }).join("")}
             </div>
             <button class="add-button" type="button" data-action="add-quick-shop" ${selectedVariant ? "" : "disabled"}>
-                ${selectedVariant ? "Add to bag" : "Select a size"}
+                ${selectedVariant ? `ADD TO BAG - ${money(product.price, product.currency)}` : "Select a size"}
             </button>
             <a class="quick-shop-details"
                href="/product/${encodeURIComponent(product.id)}${state.quickColor
@@ -1564,10 +1584,9 @@ async function addQuickShopProduct() {
             quantity: 1
         });
         updateBagCount();
-        renderBag();
+        renderBag({added: true});
         closeOverlays();
         openOverlay(bagDrawer);
-        showToast("Added to your bag");
     } catch (error) {
         showToast(error.message);
     }
@@ -1725,18 +1744,20 @@ async function addCurrentProduct() {
         state.cart = await api.addToCart({
             productId: state.currentProduct.id,
             variantId: variant.id,
-            quantity: 1
+            quantity: state.productQuantity
         });
         updateBagCount();
-        renderBag();
+        renderBag({added: true});
         openOverlay(bagDrawer);
-        showToast("Added to your bag");
     } catch (error) {
         showToast(error.message);
     }
 }
 
 async function changeCartQuantity(itemId, delta) {
+    if (state.cartMutation) {
+        return;
+    }
     const line = state.cart.lines.find(item => String(item.id) === String(itemId));
     if (!line) {
         return;
@@ -1746,6 +1767,7 @@ async function changeCartQuantity(itemId, delta) {
         showToast(`Only ${line.stockQuantity} available in this size`);
         return;
     }
+    state.cartMutation = true;
     try {
         state.cart = next <= 0
             ? await api.removeCartItem(itemId)
@@ -1760,6 +1782,8 @@ async function changeCartQuantity(itemId, delta) {
         }
     } catch (error) {
         showToast(error.message);
+    } finally {
+        state.cartMutation = false;
     }
 }
 
@@ -1874,69 +1898,24 @@ async function checkoutPage() {
             defaultAddress = null;
         }
     }
+    if (state.checkoutStep === 2 && !state.checkoutDraft) {
+        state.checkoutStep = 1;
+    }
+    const step = state.checkoutStep;
     setMain(`
         <section class="checkout-page">
             <nav class="breadcrumbs" style="padding-top:0;margin-bottom:20px"><a href="/cart" data-link>Bag</a><span>/</span><span>Checkout</span></nav>
             <h1 class="page-title">Checkout</h1>
-            <form id="checkout-form">
+            ${checkoutIdentityMarkup()}
+            ${checkoutProgressMarkup(step)}
+            <div class="checkout-fast-note">${ICONS.truck}<span>These items are going fast. Checkout now to make them yours.</span></div>
+            <form id="checkout-form" data-step="${step}">
                 <div class="checkout-layout">
                     <div>
-                    <section class="form-section">
-                        <h2>Contact</h2>
-                        <div class="form-grid">
-                            <div class="form-field full">
-                                <label for="email">Email</label>
-                                <input id="email" name="email" type="email" autocomplete="email"
-                                       value="${escapeHtml(state.auth?.member?.email || "")}" required>
-                            </div>
-                            <div class="form-field full">
-                                <label for="phone">Phone number</label>
-                                <input id="phone" name="phone" type="tel" autocomplete="tel"
-                                       value="${escapeHtml(defaultAddress?.phone || "")}" required>
-                            </div>
-                        </div>
-                    </section>
-                    <section class="form-section">
-                        <h2>Delivery</h2>
-                        <div class="form-grid">
-                            <div class="form-field full">
-                                <label for="customerName">Full name</label>
-                                <input id="customerName" name="customerName" autocomplete="name"
-                                       value="${escapeHtml(defaultAddress?.recipientName
-                                           || [state.auth?.member?.firstName, state.auth?.member?.lastName].filter(Boolean).join(" "))}" required>
-                            </div>
-                            <div class="form-field full">
-                                <label for="address">Address</label>
-                                <textarea id="address" name="address" autocomplete="street-address" required>${escapeHtml(defaultAddress?.address || "")}</textarea>
-                            </div>
-                            <div class="form-field">
-                                <label for="city">City</label>
-                                <input id="city" name="city" autocomplete="address-level2"
-                                       value="${escapeHtml(defaultAddress?.city || "")}" required>
-                            </div>
-                            <div class="form-field">
-                                <label for="country">Country</label>
-                                <select id="country" name="country" autocomplete="country-name">
-                                    <option>United Arab Emirates</option>
-                                </select>
-                            </div>
-                        </div>
-                    </section>
-                    <section class="form-section">
-                        <h2>Delivery method</h2>
-                        <div class="delivery-option selected">
-                            ${ICONS.truck}
-                            <div><strong>Standard delivery</strong><span>2-4 business days</span></div>
-                            <span class="price">${Number(state.cart.shipping) === 0 ? "Free" : money(state.cart.shipping)}</span>
-                        </div>
-                    </section>
-                    <section class="form-section">
-                        <h2>Payment</h2>
-                        ${paymentSectionMarkup()}
-                    </section>
+                        ${step === 1 ? checkoutDeliveryMarkup(defaultAddress) : checkoutPaymentMarkup()}
                     </div>
                     <aside>
-                        ${orderSummary("Place order", false)}
+                        ${orderSummary(step === 1 ? "Continue to payment" : "Place order", false)}
                         <div style="margin-top:18px">${state.cart.lines.map(summaryLine).join("")}</div>
                     </aside>
                 </div>
@@ -1945,20 +1924,142 @@ async function checkoutPage() {
     `);
 }
 
-function paymentSectionMarkup() {
-    if (!state.paymentUnlocked) {
-        return `
-            <div class="payment-locked">
-                <h3>Email verification required</h3>
-                <p>This is a sandbox payment demonstration. Verify your email through a new account to unlock the simulated payment methods.</p>
-                <a class="button-outline"
-                   href="/account?returnTo=${encodeURIComponent(`${location.pathname}${location.search}`)}"
-                   data-link>Verify email</a>
+function checkoutProgressMarkup(step) {
+    return `
+        <ol class="checkout-progress" aria-label="Checkout progress">
+            <li class="${step >= 1 ? "active" : ""}"><span>1</span>Delivery</li>
+            <li class="${step >= 2 ? "active" : ""}"><span>2</span>Payment</li>
+        </ol>
+    `;
+}
+
+function checkoutDeliveryMarkup(defaultAddress) {
+    const draft = state.checkoutDraft || {};
+    const fullName = draft.customerName
+        || defaultAddress?.recipientName
+        || [state.auth?.member?.firstName, state.auth?.member?.lastName].filter(Boolean).join(" ");
+    const [derivedFirstName, ...derivedLastName] = fullName.trim().split(/\s+/);
+    return `
+        <section class="form-section">
+            <h2>Contact information</h2>
+            <p class="form-required-note">* indicates a required field</p>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="firstName">First name *</label>
+                    <input id="firstName" name="firstName" autocomplete="given-name"
+                           value="${escapeHtml(draft.firstName || state.auth?.member?.firstName || derivedFirstName || "")}" required>
+                </div>
+                <div class="form-field">
+                    <label for="lastName">Last name *</label>
+                    <input id="lastName" name="lastName" autocomplete="family-name"
+                           value="${escapeHtml(draft.lastName || state.auth?.member?.lastName || derivedLastName.join(" "))}" required>
+                </div>
+                <div class="form-field full">
+                    <label for="email">Email address *</label>
+                    <input id="email" name="email" type="email" autocomplete="email"
+                           value="${escapeHtml(draft.email || state.auth?.member?.email || "")}" required>
+                </div>
+                <div class="form-field full">
+                    <label for="phone">Mobile phone *</label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel"
+                           value="${escapeHtml(draft.phone || defaultAddress?.phone || "")}" required>
+                </div>
             </div>
+        </section>
+        <section class="form-section">
+            <h2>Shipping address</h2>
+            <p class="form-required-note">* indicates a required field</p>
+            <div class="form-grid">
+                <div class="form-field full">
+                    <label for="country">Country *</label>
+                    <select id="country" name="country" autocomplete="country-name">
+                        <option>United Arab Emirates</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="city">City *</label>
+                    <input id="city" name="city" autocomplete="address-level2"
+                           value="${escapeHtml(draft.city || defaultAddress?.city || "")}" required>
+                </div>
+                <div class="form-field">
+                    <label for="area">Area</label>
+                    <input id="area" name="area" autocomplete="address-level3"
+                           value="${escapeHtml(draft.area || "")}">
+                </div>
+                <div class="form-field full">
+                    <label for="address">Delivery address *</label>
+                    <textarea id="address" name="address" autocomplete="street-address" required>${escapeHtml(draft.address || defaultAddress?.address || "")}</textarea>
+                </div>
+            </div>
+        </section>
+        <section class="form-section">
+            <h2>Delivery method</h2>
+            <div class="delivery-option selected">
+                ${ICONS.truck}
+                <div><strong>Standard delivery</strong><span>2-4 business days</span></div>
+                <span class="price">${Number(state.cart.shipping) === 0 ? "Free" : money(state.cart.shipping)}</span>
+            </div>
+        </section>
+    `;
+}
+
+function checkoutPaymentMarkup() {
+    const draft = state.checkoutDraft;
+    return `
+        <section class="form-section checkout-review-section">
+            <div class="checkout-review-heading">
+                <div>
+                    <p class="eyebrow">Deliver to</p>
+                    <h2>${escapeHtml(draft.customerName)}</h2>
+                </div>
+                <button class="link-button" type="button" data-action="edit-checkout-delivery">Edit delivery</button>
+            </div>
+            <p class="checkout-address-copy">${escapeHtml(draft.address)}, ${draft.area ? `${escapeHtml(draft.area)}, ` : ""}${escapeHtml(draft.city)}, United Arab Emirates</p>
+            <p class="checkout-contact-copy">${escapeHtml(draft.email)} · ${escapeHtml(draft.phone)}</p>
+        </section>
+        <section class="form-section">
+            <h2>Payment</h2>
+            ${paymentSectionMarkup()}
+        </section>
+    `;
+}
+
+function currentCartSignature() {
+    return state.cart.lines
+        .map(line => `${line.id}:${line.quantity}:${line.unitPrice}`)
+        .sort()
+        .join("|");
+}
+
+function checkoutIdentityMarkup() {
+    if (state.auth) {
+        return `
+            <section class="checkout-identity member-checkout" aria-label="Member checkout">
+                <div>
+                    <p class="eyebrow">Member checkout</p>
+                    <h2>Signed in as ${escapeHtml(state.auth.member.email)}</h2>
+                    <p>Your account can use saved details and order history.</p>
+                </div>
+            </section>
         `;
     }
     return `
-        <p class="payment-simulation-label">Classroom simulation only. No real payment details are requested or charged.</p>
+        <section class="checkout-identity guest-checkout" aria-label="Guest checkout">
+            <div>
+                <p class="eyebrow">Guest checkout</p>
+                <h2>Check out without creating an account</h2>
+                <p>Enter your contact and delivery details below. You can still track the order using the order number.</p>
+            </div>
+            <a class="button-outline" href="/account?returnTo=${encodeURIComponent(`${location.pathname}${location.search}`)}"
+               data-link>Sign in or create account</a>
+        </section>
+    `;
+}
+
+function paymentSectionMarkup() {
+    return `
+        <p class="payment-simulation-label">${state.auth ? "Member checkout" : "Guest checkout"} · Classroom simulation only.
+        No real payment details are requested or charged.</p>
         <div class="payment-method-grid" role="radiogroup" aria-label="Demo payment method">
             ${paymentMethodButton("visa", "VISA", "Credit card")}
             ${paymentMethodButton("alipay", "Alipay", "Scan QR")}
@@ -1989,9 +2090,24 @@ function summaryLine(line) {
 }
 
 async function submitCheckout(form) {
-    if (!state.paymentUnlocked) {
-        showToast("Verify your email to unlock demo payment");
-        navigate(`/account?returnTo=${encodeURIComponent(`${location.pathname}${location.search}`)}`);
+    if (state.checkoutStep === 1) {
+        const formData = new FormData(form);
+        const firstName = formData.get("firstName")?.trim();
+        const lastName = formData.get("lastName")?.trim();
+        state.checkoutDraft = {
+            firstName,
+            lastName,
+            customerName: `${firstName} ${lastName}`.trim(),
+            email: formData.get("email")?.trim(),
+            address: formData.get("address")?.trim(),
+            city: formData.get("city")?.trim(),
+            phone: formData.get("phone")?.trim(),
+            area: formData.get("area")?.trim(),
+            cartSignature: currentCartSignature()
+        };
+        state.checkoutStep = 2;
+        await checkoutPage();
+        window.scrollTo({top: 0, behavior: "smooth"});
         return;
     }
     if (!state.paymentMethod) {
@@ -2001,19 +2117,30 @@ async function submitCheckout(form) {
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
     button.textContent = "Placing order...";
-    const formData = new FormData(form);
     try {
-        const order = await api.checkout({
-            customerName: formData.get("customerName")?.trim(),
-            email: formData.get("email")?.trim(),
-            address: formData.get("address")?.trim(),
-            city: formData.get("city")?.trim(),
-            phone: formData.get("phone")?.trim()
-        });
+        await loadCart();
+        if (!state.cart.lines.length) {
+            state.checkoutStep = 1;
+            state.checkoutDraft = null;
+            showToast("Your bag changed. Add an item before checking out.");
+            await cartPage();
+            return;
+        }
+        if (currentCartSignature() !== state.checkoutDraft.cartSignature) {
+            await checkoutPage();
+            showToast("Your bag changed. Review the updated total before paying.");
+            return;
+        }
+        const paymentMethod = state.paymentMethod;
+        const {customerName, email, address, city, phone} = state.checkoutDraft;
+        const order = await api.checkout({customerName, email, address, city, phone});
         state.cart = {lines: [], itemCount: 0, subtotal: 0, shipping: 0, total: 0, freeShippingRemaining: 500};
+        state.checkoutStep = 1;
+        state.checkoutDraft = null;
+        state.paymentMethod = null;
         updateBagCount();
         renderBag();
-        await openDemoPayment(order, state.paymentMethod);
+        await openDemoPayment(order, paymentMethod);
     } catch (error) {
         showToast(error.message);
         button.disabled = false;
@@ -2036,6 +2163,8 @@ async function openDemoPayment(order, method) {
                         data-order="${escapeHtml(order.orderNumber)}" data-method="visa">
                     Track my order
                 </button>
+                <button class="button-outline button-wide" style="margin-top:8px" type="button"
+                        data-action="continue-shopping">Continue shopping</button>
             </div>
         `;
     } else {
@@ -2194,7 +2323,7 @@ async function orderPage(orderNumber) {
                 <div class="summary-row total"><span>Total</span><span>${money(order.total)}</span></div>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:30px">
-                <a class="button-dark" href="/shop" data-link>Continue shopping</a>
+                <a class="button-outline" href="/shop?sort=newest" data-link>Continue shopping</a>
                 <a class="button-outline" href="/account" data-link>View account</a>
             </div>
         </section>
@@ -2604,8 +2733,8 @@ async function submitAuth(form, mode) {
                 return registered;
             })();
         state.auth = session;
-        state.paymentUnlocked = true;
-        localStorage.setItem(PAYMENT_UNLOCK_KEY, "true");
+        state.checkoutStep = 1;
+        state.checkoutDraft = null;
         updateHeaderAccount();
         await loadWishlist();
         showToast(mode === "login" ? "Signed in" : "Your account is ready");
@@ -2792,6 +2921,11 @@ async function route() {
     closeOverlays();
     setActiveNavigation();
     const path = location.pathname.replace(/\/+$/, "") || "/";
+    if (path !== "/checkout") {
+        state.checkoutStep = 1;
+        state.checkoutDraft = null;
+        state.paymentMethod = null;
+    }
     try {
         if (path === "/" || path === "") {
             await homePage();
@@ -2886,6 +3020,7 @@ document.addEventListener("click", async event => {
     }
     const action = actionTarget.dataset.action;
     if (action === "open-bag") {
+        renderBag();
         openOverlay(bagDrawer);
     } else if (action === "open-mobile-menu") {
         openOverlay(mobileMenu);
@@ -2906,6 +3041,9 @@ document.addEventListener("click", async event => {
         dismissMarketingToast();
     } else if (action === "close-overlays") {
         closeOverlays();
+    } else if (action === "continue-shopping") {
+        closeOverlays();
+        navigate("/shop?sort=newest");
     } else if (action === "page-back") {
         navigateBack(actionTarget.dataset.fallback || "/");
     } else if (action === "toggle-wish") {
@@ -2917,6 +3055,7 @@ document.addEventListener("click", async event => {
         selectProductColor(actionTarget.dataset.color, actionTarget);
     } else if (action === "select-size") {
         state.selectedSize = actionTarget.dataset.size;
+        state.productQuantity = 1;
         refreshVariants();
     } else if (action === "add-to-cart") {
         addCurrentProduct();
@@ -2981,6 +3120,10 @@ document.addEventListener("click", async event => {
             button.classList.toggle("selected", selected);
             button.setAttribute("aria-checked", String(selected));
         });
+    } else if (action === "edit-checkout-delivery") {
+        state.checkoutStep = 1;
+        await checkoutPage();
+        window.scrollTo({top: 0, behavior: "smooth"});
     } else if (action === "open-demo-tracking") {
         const params = new URLSearchParams({
             order: actionTarget.dataset.order,
@@ -3037,6 +3180,8 @@ document.addEventListener("click", async event => {
 document.addEventListener("change", event => {
     if (event.target.matches("[data-filter]")) {
         updateListingFilter(event.target.name, event.target.value, event.target.checked);
+    } else if (event.target.matches("[data-product-quantity]")) {
+        state.productQuantity = Math.max(1, Number(event.target.value) || 1);
     }
 });
 

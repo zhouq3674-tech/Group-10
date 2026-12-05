@@ -45,13 +45,13 @@ requires Java and can be started from `group10/backend` with `./mvnw spring-boot
 - Deterministic regular-price and campaign-price modes with original price, discounted price, and discount percentage
 - Persistent shopping bag with quantity controls
 - Member registration and login using BCrypt password hashes and stateless JWT bearer tokens
-- Single-use email verification codes before registration and demo-payment activation
+- Single-use email verification codes before member registration, with guest checkout available without an account
 - Member wish list with automatic migration of guest browser favourites after login
 - Member delivery addresses with add, edit, default-address selection, and delete support
 - Product reviews with 1-5 ratings, average score, review count, duplicate protection, and verified-purchase markers
 - Transactional stock reservation that prevents negative inventory and rolls back the complete order on conflict
 - Delivery threshold progress and free-shipping calculation
-- Validated checkout form with member/default-address prefill and persistent order records
+- Two-step Delivery/Payment checkout with guest checkout, member/default-address prefill, and persistent order records
 - Order confirmation, guest order lookup, and member order history
 - Sandbox Visa/Alipay/WeChat payment UI with a QR-accessible anti-phishing tracking demonstration
 - Account, store locator, wish list, and help pages
@@ -143,7 +143,7 @@ cd group10/backend
 ./mvnw test
 ```
 
-The 27-test integration suite verifies catalog import, exact filter labels and counts, multi-value filtering, authentication and token
+The 28-test integration suite verifies catalog import, exact filter labels and counts, multi-value filtering, authentication and token
 rejection, member wish lists, delivery addresses, member order isolation, review rules, verified
 purchases, promotion and regular pricing modes, colour-specific image data, stock decrementing,
 insufficient-stock rollback, email verification, guest checkout, and order lookup.

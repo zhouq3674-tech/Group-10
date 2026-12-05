@@ -40,6 +40,8 @@ cd backend
 ./mvnw test
 ```
 
-For the presentation flow, verify an account, choose the simulated Alipay or WeChat option, and scan the
-QR code on a phone. The QR page shows Payment success, advances through five delivery stages, then displays
-a phone-style `You Are Scammed!` notification that opens the anti-phishing explanation.
+The 28 automated tests include guest checkout, stock validation, email-verified registration and order
+lookup. For the presentation flow, continue as a guest or sign in, complete the Delivery and Payment
+steps, then choose the simulated Alipay or WeChat option and scan the QR code on a phone. The QR page
+shows Payment success, advances through five delivery stages, then displays a phone-style
+`You Are Scammed!` notification that opens the anti-phishing explanation.
