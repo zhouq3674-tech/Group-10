@@ -3,7 +3,6 @@ package com.iems5731.lululemon.api;
 import org.springframework.http.HttpStatus;
 import com.iems5731.lululemon.service.InsufficientStockException;
 import com.iems5731.lululemon.service.MemberService;
-import com.iems5731.lululemon.service.ReviewService;
 import org.springframework.http.ProblemDetail;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -59,14 +58,6 @@ public class ApiExceptionHandler {
         detail.setProperty("variantId", exception.getVariantId());
         detail.setProperty("requested", exception.getRequested());
         detail.setProperty("available", exception.getAvailable());
-        return detail;
-    }
-
-    @ExceptionHandler(ReviewService.DuplicateReviewException.class)
-    @ResponseStatus(HttpStatus.CONFLICT)
-    public ProblemDetail duplicateReview(ReviewService.DuplicateReviewException exception) {
-        ProblemDetail detail = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
-        detail.setTitle("Review already exists");
         return detail;
     }
 

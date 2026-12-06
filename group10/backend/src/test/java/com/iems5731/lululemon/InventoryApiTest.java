@@ -23,7 +23,6 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.is;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -35,7 +34,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
-class ReviewInventoryApiTest {
+class InventoryApiTest {
 
     @Autowired
     private MockMvc mockMvc;
@@ -116,43 +115,6 @@ class ReviewInventoryApiTest {
         assertThat(cartItemRepository.findByCartIdOrderByCreatedAtDesc(cartId)).hasSize(2);
     }
 
-    @Test
-    void reviewsShowVerifiedPurchaseAverageAndRejectDuplicates() throws Exception {
-        Pick pick = picks(3, 1).get(0);
-        setStock(pick.variantId(), 10);
-        String buyer = registerToken();
-        String browser = registerToken();
-
-        mockMvc.perform(get("/api/products/{id}/reviews", pick.productId()))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.reviewCount", is(0)))
-                .andExpect(jsonPath("$.averageRating").doesNotExist());
-
-        checkout(newCart(Map.of(pick, 1)), buyer).andExpect(status().isOk());
-        postReview(buyer, pick.productId(), 5)
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.verifiedPurchase", is(true)))
-                .andExpect(jsonPath("$.reviewerName", is("Rita R.")));
-        postReview(browser, pick.productId(), 2)
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.verifiedPurchase", is(false)));
-
-        postReview(buyer, pick.productId(), 1).andExpect(status().isConflict());
-        postReview(browser, pick.productId(), 9).andExpect(status().isBadRequest());
-        mockMvc.perform(post("/api/account/products/{id}/reviews", pick.productId())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json(Map.of("rating", 4, "title", "t", "body", "b"))))
-                .andExpect(status().isUnauthorized());
-        postReview(buyer, "no-such-product", 4).andExpect(status().isNotFound());
-
-        mockMvc.perform(get("/api/products/{id}/reviews", pick.productId()))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.reviewCount", is(2)))
-                .andExpect(jsonPath("$.averageRating", is(3.5)))
-                .andExpect(jsonPath("$.reviews[0].verifiedPurchase", is(false)))
-                .andExpect(jsonPath("$.reviews[1].rating", is(5)));
-    }
-
     private record Pick(String productId, String variantId) {
     }
 
@@ -206,13 +168,6 @@ class ReviewInventoryApiTest {
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
         return "Bearer " + objectMapper.readTree(body).path("accessToken").asText();
-    }
-
-    private ResultActions postReview(String token, String productId, int rating) throws Exception {
-        return mockMvc.perform(post("/api/account/products/{id}/reviews", productId)
-                .header(HttpHeaders.AUTHORIZATION, token)
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(json(Map.of("rating", rating, "title", "Great fit", "body", "Comfortable on long runs."))));
     }
 
     private String json(Object value) throws Exception {

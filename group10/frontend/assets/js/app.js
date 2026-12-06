@@ -1,4 +1,4 @@
-import {api, clearAuthSession, getAuthSession} from "./api.js?v=20261206bagshoes";
+import {api, clearAuthSession, getAuthSession} from "./api.js?v=20261206content";
 import {
     ICONS,
     escapeHtml,
@@ -8,7 +8,7 @@ import {
     productCard,
     safeImage,
     skeletonGrid
-} from "./ui.js?v=20261206bagshoes";
+} from "./ui.js?v=20261206content";
 
 const WISHLIST_KEY = "lululemon-clone-wishlist";
 const MARKETING_DISMISSED_KEY = "lululemon-demo-marketing-dismissed-v2";
@@ -52,15 +52,13 @@ const INFO_PAGES = {
         ]
     },
     careers: {
-        eyebrow: "Work with us",
-        title: "Our Careers",
-        intro: "lululemon careers cover retail, product, technology, supply chain and corporate roles across its global business.",
+        eyebrow: "Careers",
+        title: "Search for open positions.",
+        intro: "Explore representative retail, corporate and technology roles. Apply opens the official lululemon careers site.",
         sections: [
-            ["Retail and community", "Store teams support product education, guest experience and local community activity."],
-            ["Product and technology", "Teams work across design, engineering, digital commerce, data and operations."],
-            ["Course demonstration", "This project does not recruit staff or accept applications. Open the official careers site for current vacancies."]
+            ["Demo roles only", "These listings demonstrate search and filtering for the course project. They are not live vacancies."]
         ],
-        cta: ["Visit official lululemon careers", "https://careers.lululemon.com/"]
+        cta: ["View official careers", "https://careers.lululemon.com/"]
     },
     inclusion: {
         eyebrow: "People and culture",
@@ -77,7 +75,7 @@ const INFO_PAGES = {
         title: "Privacy Policy",
         intro: "This course project stores only the information needed to demonstrate account, cart and order flows.",
         sections: [
-            ["Account and order data", "Demonstration email addresses, delivery details, reviews and order records are stored in the project's local H2 database."],
+            ["Account and order data", "Demonstration email addresses, delivery details, saved items and order records are stored in the project's local H2 database."],
             ["Email verification", "Verification codes expire and are single-use. Development mode may display the code on screen instead of sending email."],
             ["Payments", "No card number, bank credential or real payment is collected. Visa, Alipay and WeChat Pay screens are simulations."],
             ["Contact", "Privacy questions about this course project can be sent to IEMSGroup10@gmail.com."]
@@ -125,6 +123,67 @@ const INFO_PAGES = {
         cta: ["Open the interactive simulation", "/demo-payment?order=ANTI-FRAUD-DEMO&method=demo"]
     }
 };
+const FAQ_PAGES = {
+    returns: {
+        title: "Returns",
+        intro: "Returns are accepted for unworn items with their original tags. This course demo does not create a real return label or refund.",
+        questions: [
+            ["What can I return?", "Unworn, unwashed items accompanied by proof of purchase are normally eligible within 30 days."],
+            ["What is not eligible?", "Final-sale products, gift cards and selected personal-care items may not be eligible."],
+            ["Can I return a course-demo order?", "The order flow is simulated. You can use it to demonstrate the policy, but no courier or refund is triggered."]
+        ]
+    },
+    "ordering-payment": {
+        title: "Ordering",
+        intro: "Find answers about placing an order, supported payment demonstrations, tracking and order history.",
+        questions: [
+            ["How can I place an order?", "Choose a colour and available size, add the item to your bag and continue through delivery and payment."],
+            ["Which payment methods are shown?", "Visa, Alipay and WeChat Pay are classroom simulations. No real card or wallet transaction is created."],
+            ["Where can I find an order?", "Signed-in members can open Order History. Guest orders can be found with the order number and checkout email."],
+            ["Can I cancel an order?", "Cancellation is outside this course demonstration. The payment and tracking journey is intended for presentation only."]
+        ]
+    },
+    delivery: {
+        title: "Delivery",
+        intro: "Review the demonstration delivery rules, tracking stages and inventory checks used at checkout.",
+        questions: [
+            ["What is the delivery threshold?", "Standard delivery is complimentary for qualifying demonstration orders over AED 500. Otherwise AED 25 is shown."],
+            ["How long does delivery take?", "The simulated estimate is 2–4 business days. No live carrier connection is used."],
+            ["How does tracking work?", "The demo advances through payment confirmed, packed, shipped, out for delivery and delivered stages."],
+            ["Is inventory reserved in the bag?", "No. Stock is rechecked transactionally when the order is submitted."]
+        ]
+    }
+};
+const CAREER_ROLES = [
+    {
+        title: "Educator | Dubai Mall",
+        location: "Dubai",
+        businessUnit: "Retail",
+        area: "Guest Experience",
+        description: "Support product education, guest experience and day-to-day store operations."
+    },
+    {
+        title: "Key Leader | Mall of the Emirates",
+        location: "Dubai",
+        businessUnit: "Retail",
+        area: "People Leadership",
+        description: "Help lead a store team and create an inclusive, high-performance guest environment."
+    },
+    {
+        title: "Product Operations Specialist",
+        location: "Dubai",
+        businessUnit: "Corporate",
+        area: "Product Operations",
+        description: "Coordinate product information, launch readiness and cross-functional operations."
+    },
+    {
+        title: "Digital Product Analyst",
+        location: "Abu Dhabi",
+        businessUnit: "Technology",
+        area: "Technology",
+        description: "Translate customer behaviour into clear requirements for digital commerce experiences."
+    }
+];
 const main = document.querySelector("#main-content");
 const overlay = document.querySelector("#overlay");
 const bagDrawer = document.querySelector("#bag-drawer");
@@ -1254,17 +1313,18 @@ async function productPage(id) {
 
     const colors = uniqueColors(product.variants);
     setMain(`
-        <div class="container">
-            ${pageBackLink("/")}
-            <nav class="breadcrumbs" aria-label="Breadcrumb">
-                <a href="/" data-link>Home</a><span>/</span>
-                <a href="/shop?gender=${encodeURIComponent(product.gender)}" data-link>${escapeHtml(titleCase(product.gender))}</a>
-                <span>/</span><span>${escapeHtml(filterChipLabel("category", product.category || "shop"))}</span>
-            </nav>
-        </div>
+        <div class="product-mobile-top">${pageBackLink("/")}</div>
         <section class="product-page">
             <div class="product-gallery" id="product-gallery">${productGallery(product, state.selectedColor)}</div>
             <aside class="product-info">
+                <div class="product-info-nav">
+                    ${pageBackLink("/")}
+                    <nav class="breadcrumbs" aria-label="Breadcrumb">
+                        <a href="/" data-link>Home</a><span>/</span>
+                        <a href="/shop?gender=${encodeURIComponent(product.gender)}" data-link>${escapeHtml(titleCase(product.gender))}</a>
+                        <span>/</span><span>${escapeHtml(filterChipLabel("category", product.category || "shop"))}</span>
+                    </nav>
+                </div>
                 <button class="wish-button ${state.wishlist.some(item => item.id === product.id) ? "active" : ""}"
                         type="button" data-action="toggle-current-wish" aria-label="Add to wish list">${ICONS.heart}</button>
                 ${product.discountPercent > 0
@@ -1307,12 +1367,6 @@ async function productPage(id) {
                 </div>
             </aside>
         </section>
-        <section class="reviews-section" id="product-reviews" data-product="${escapeHtml(product.id)}">
-            <div class="reviews-loading">
-                <p class="eyebrow">Community reviews</p>
-                <p>Loading reviews...</p>
-            </div>
-        </section>
         <section class="section">
             <div class="section-heading"><h2>You may also like</h2><a href="/shop" data-link>Shop all</a></div>
             <div class="product-grid related">
@@ -1322,7 +1376,6 @@ async function productPage(id) {
     `);
     syncWishButtons();
     preloadProductColorImages(product);
-    await loadProductReviews(product.id);
 }
 
 function uniqueColors(variants) {
@@ -1589,139 +1642,6 @@ async function addQuickShopProduct() {
         openOverlay(bagDrawer);
     } catch (error) {
         showToast(error.message);
-    }
-}
-
-async function loadProductReviews(productId) {
-    const container = document.querySelector("#product-reviews");
-    if (!container) {
-        return;
-    }
-    try {
-        const summary = await api.reviews(productId);
-        container.innerHTML = `
-            <div class="reviews-heading">
-                <div>
-                    <p class="eyebrow">Community reviews</p>
-                    <h2>Worn, tested, reviewed.</h2>
-                </div>
-                <div class="review-score" aria-label="${escapeHtml(reviewScoreLabel(summary))}">
-                    <strong>${summary.averageRating == null ? "-" : Number(summary.averageRating).toFixed(1)}</strong>
-                    ${reviewStars(summary.averageRating)}
-                    <span>${summary.reviewCount} ${summary.reviewCount === 1 ? "review" : "reviews"}</span>
-                </div>
-            </div>
-            <div class="reviews-layout">
-                <div class="review-list">
-                    ${summary.reviews.length
-                        ? summary.reviews.map(reviewCard).join("")
-                        : `<div class="review-empty"><h3>Be the first to review this style.</h3><p>Share fit, feel and performance details to help the next mover choose well.</p></div>`}
-                </div>
-                ${reviewForm(productId)}
-            </div>
-        `;
-    } catch (error) {
-        container.innerHTML = `
-            <div class="reviews-heading">
-                <div><p class="eyebrow">Community reviews</p><h2>Worn, tested, reviewed.</h2></div>
-            </div>
-            <div class="review-empty"><h3>Reviews are temporarily unavailable.</h3><p>${escapeHtml(error.message)}</p></div>
-        `;
-    }
-}
-
-function reviewForm(productId) {
-    if (!state.auth) {
-        return `
-            <aside class="review-form-panel review-signin">
-                <p class="eyebrow">Share your experience</p>
-                <h3>Already wear this style?</h3>
-                <p>Sign in to leave a rating and help other movers choose their next favourite.</p>
-                <a class="button-outline" href="/account" data-link>Sign in to review</a>
-            </aside>
-        `;
-    }
-    return `
-        <aside class="review-form-panel">
-            <p class="eyebrow">Share your experience</p>
-            <h3>Write a review</h3>
-            <p>Your display name is shown as your first name and last initial.</p>
-            <form id="review-form" class="review-form" data-product="${escapeHtml(productId)}">
-                <fieldset class="rating-options">
-                    <legend>Your rating</legend>
-                    <div>
-                        ${[5, 4, 3, 2, 1].map(rating => `
-                            <label>
-                                <input type="radio" name="rating" value="${rating}" required>
-                                <span>${rating} <b aria-hidden="true">★</b></span>
-                            </label>
-                        `).join("")}
-                    </div>
-                </fieldset>
-                <div class="form-field">
-                    <label for="review-title">Title</label>
-                    <input id="review-title" name="title" maxlength="120" placeholder="Great fit and feel" required>
-                </div>
-                <div class="form-field">
-                    <label for="review-body">Review</label>
-                    <textarea id="review-body" name="body" maxlength="2000" rows="5"
-                              placeholder="Tell us about fit, fabric and performance" required></textarea>
-                </div>
-                <button class="button-dark button-wide" type="submit">Publish review</button>
-            </form>
-        </aside>
-    `;
-}
-
-function reviewCard(review) {
-    return `
-        <article class="review-card">
-            <div class="review-card-top">
-                <div>
-                    ${reviewStars(review.rating)}
-                    <h3>${escapeHtml(review.title)}</h3>
-                </div>
-                ${review.verifiedPurchase ? `<span class="verified-purchase">${ICONS.check} Verified purchase</span>` : ""}
-            </div>
-            <p>${escapeHtml(review.body)}</p>
-            <footer>
-                <strong>${escapeHtml(review.reviewerName)}</strong>
-                <span>${formatDate(review.createdAt)}</span>
-            </footer>
-        </article>
-    `;
-}
-
-function reviewStars(value) {
-    const rating = Math.max(0, Math.min(5, Math.round(Number(value) || 0)));
-    return `<span class="review-stars" aria-label="${rating} out of 5 stars">${"★".repeat(rating)}${"☆".repeat(5 - rating)}</span>`;
-}
-
-function reviewScoreLabel(summary) {
-    if (summary.averageRating == null) {
-        return "No reviews yet";
-    }
-    return `${Number(summary.averageRating).toFixed(1)} out of 5 from ${summary.reviewCount} reviews`;
-}
-
-async function submitReview(form) {
-    const button = form.querySelector('button[type="submit"]');
-    const productId = form.dataset.product;
-    const data = new FormData(form);
-    button.disabled = true;
-    button.textContent = "Publishing...";
-    try {
-        await api.createReview(productId, {
-            rating: Number(data.get("rating")),
-            title: data.get("title")?.trim(),
-            body: data.get("body")?.trim()
-        });
-        showToast("Your review has been published");
-        await loadProductReviews(productId);
-    } catch (error) {
-        showToast(error.message);
-        button.disabled = false;
-        button.textContent = "Publish review";
     }
 }
 
@@ -2827,6 +2747,22 @@ function storeDetailPage(storeId) {
 }
 
 function infoPage(slug) {
+    if (slug === "careers") {
+        careersPage();
+        return;
+    }
+    if (FAQ_PAGES[slug]) {
+        faqPage(slug);
+        return;
+    }
+    if (slug === "sustainability" || slug === "inclusion") {
+        brandStoryPage(slug);
+        return;
+    }
+    if (slug === "privacy") {
+        privacyPage();
+        return;
+    }
     const info = INFO_PAGES[slug];
     if (!info) {
         setMain(`
@@ -2865,29 +2801,251 @@ function infoPage(slug) {
     `);
 }
 
+function faqPage(slug) {
+    const page = FAQ_PAGES[slug];
+    if (!page) {
+        return;
+    }
+    pageTitle(page.title);
+    setMain(`
+        <section class="help-page help-faq-page">
+            <div class="help-intro">
+                <h1>FAQs</h1>
+                <p>It’s great to see you here.<br>
+                   This course storefront mirrors the lululemon help structure while keeping every transaction simulated.</p>
+            </div>
+            <div class="help-layout">
+                <nav class="help-sidebar" aria-label="Help topics">
+                    <h2>LULULEMON HELP</h2>
+                    <a class="${slug === "delivery" ? "active" : ""}" href="/info/delivery" data-link>Shipping &amp; Deliveries</a>
+                    <a class="${slug === "returns" ? "active" : ""}" href="/info/returns" data-link>Returns</a>
+                    <a class="${slug === "ordering-payment" ? "active" : ""}" href="/info/ordering-payment" data-link>Ordering &amp; Payment</a>
+                    <a href="/order-status" data-link>Track &amp; Manage Orders</a>
+                </nav>
+                <div class="faq-content">
+                    <h2>${escapeHtml(page.title.toUpperCase())}</h2>
+                    <p class="faq-intro">${escapeHtml(page.intro)}</p>
+                    <div class="faq-list">
+                        ${page.questions.map(([question, answer]) => `
+                            <details>
+                                <summary>${escapeHtml(question)}<span aria-hidden="true">+</span></summary>
+                                <p>${escapeHtml(answer)}</p>
+                            </details>
+                        `).join("")}
+                    </div>
+                </div>
+            </div>
+        </section>
+    `);
+}
+
+function brandStoryPage(slug) {
+    const info = INFO_PAGES[slug];
+    const isSustainability = slug === "sustainability";
+    pageTitle(info.title);
+    setMain(`
+        <section class="brand-story-page ${isSustainability ? "impact-story" : "inclusion-story"}">
+            ${isSustainability ? `
+                <header class="brand-story-header">
+                    <p class="eyebrow">OUR IMPACT</p>
+                    <h1>lululemon Centre for Social Impact</h1>
+                </header>
+                <img class="brand-story-image" src="/assets/images/official-sustainability-lifestyle.jpg"
+                     alt="People moving together as a community">
+                <div class="brand-story-lead">
+                    <p>We believe wellbeing is stronger when tools, support and community are accessible to more people.
+                       This educational replica mirrors that visual structure without presenting itself as an official report.</p>
+                </div>
+            ` : `
+                <section class="impact-hero">
+                    <p>OUR IMPACT VISION</p>
+                    <h1>We move together to drive resilience and innovation for people and the planet.</h1>
+                </section>
+                <div class="brand-story-lead">
+                    <p>${escapeHtml(info.intro)}</p>
+                </div>
+            `}
+            <div class="brand-story-grid">
+                ${info.sections.map(([heading, body]) => `
+                    <article>
+                        <p class="eyebrow">COURSE REPLICA</p>
+                        <h2>${escapeHtml(heading)}</h2>
+                        <p>${escapeHtml(body)}</p>
+                    </article>
+                `).join("")}
+            </div>
+            ${info.cta ? `
+                <a class="button-dark info-cta" href="${escapeHtml(info.cta[1])}" target="_blank"
+                   rel="noopener noreferrer">${escapeHtml(info.cta[0])}</a>
+            ` : ""}
+        </section>
+    `);
+}
+
+function privacyPage() {
+    pageTitle("Privacy Policy");
+    setMain(`
+        <section class="privacy-page">
+            <div class="privacy-header">
+                <div class="privacy-wordmark">lululemon <span>IEMS Group 10</span></div>
+                <p><span>Privacy Center</span> / Our Privacy Notice</p>
+                <label>Language:
+                    <select aria-label="Privacy language">
+                        <option>English</option>
+                    </select>
+                </label>
+            </div>
+            <div class="privacy-layout">
+                <nav class="privacy-sidebar" aria-label="Privacy sections">
+                    <a class="active" href="#privacy-notice">Our Privacy Notice <span>›</span></a>
+                    <a href="#privacy-rights">Exercise your Rights <span>›</span></a>
+                </nav>
+                <article class="privacy-copy" id="privacy-notice">
+                    <p class="eyebrow">COURSE PROJECT NOTICE</p>
+                    <h1>Our Privacy Notice</h1>
+                    <p>This educational storefront stores only information needed to demonstrate account, cart, checkout and order flows.</p>
+                    <h2>What we store</h2>
+                    <p>Demonstration email addresses, saved delivery details, wish-list items and order records are kept in the project’s local H2 database.</p>
+                    <h2>Email verification</h2>
+                    <p>Verification codes expire and are single-use. Development mode may display the code on screen instead of sending a real email.</p>
+                    <h2 id="privacy-rights">Your choices</h2>
+                    <p>The replica does not sell data or connect to live marketing systems. Project questions can be sent to
+                       <a href="mailto:IEMSGroup10@gmail.com">IEMSGroup10@gmail.com</a>.</p>
+                    <h2>Payments</h2>
+                    <p>No card number, bank credential or real payment is collected. Visa, Alipay and WeChat Pay screens are simulations.</p>
+                </article>
+            </div>
+        </section>
+    `);
+}
+
+function careersPage() {
+    pageTitle("Search for open positions");
+    setMain(`
+        <section class="careers-page">
+            <div class="careers-toolbar">
+                <a href="/" data-link>CAREERS</a>
+                <span>SEARCH JOBS</span>
+                <span class="careers-toolbar-note">Course demonstration · external applications</span>
+            </div>
+            <div class="careers-hero">
+                <p class="eyebrow">Careers</p>
+                <h1>Search for<br>open positions.</h1>
+                <p>Explore representative roles in the UAE. These demonstration listings are not live vacancies;
+                    select Apply to continue to the official lululemon careers site.</p>
+            </div>
+            <form class="careers-search" id="career-search-form">
+                <label>Keywords
+                    <input name="keywords" type="search" placeholder="Role or keyword">
+                </label>
+                <label>Location
+                    <select name="location">
+                        <option value="">All locations</option>
+                        <option>Dubai</option>
+                        <option>Abu Dhabi</option>
+                    </select>
+                </label>
+                <label>Business Unit
+                    <select name="businessUnit">
+                        <option value="">All business units</option>
+                        <option>Retail</option>
+                        <option>Corporate</option>
+                        <option>Technology</option>
+                    </select>
+                </label>
+                <label>Area of Interest
+                    <select name="area">
+                        <option value="">All areas</option>
+                        <option>Guest Experience</option>
+                        <option>People Leadership</option>
+                        <option>Product Operations</option>
+                        <option>Technology</option>
+                    </select>
+                </label>
+                <button class="button-dark" type="submit">SUBMIT</button>
+            </form>
+            <div class="careers-results" id="career-results" aria-live="polite"></div>
+        </section>
+    `);
+    renderCareerResults();
+}
+
+function renderCareerResults() {
+    const form = document.querySelector("#career-search-form");
+    const results = document.querySelector("#career-results");
+    if (!form || !results) {
+        return;
+    }
+    const data = new FormData(form);
+    const keyword = String(data.get("keywords") || "").trim().toLowerCase();
+    const location = String(data.get("location") || "");
+    const businessUnit = String(data.get("businessUnit") || "");
+    const area = String(data.get("area") || "");
+    const matches = CAREER_ROLES.filter(role => (
+        (!keyword || `${role.title} ${role.description}`.toLowerCase().includes(keyword))
+        && (!location || role.location === location)
+        && (!businessUnit || role.businessUnit === businessUnit)
+        && (!area || role.area === area)
+    ));
+    results.innerHTML = `
+        <div class="careers-results-summary">
+            <span>${matches.length === 1 ? "1 role" : `${matches.length} roles`} in this demonstration</span>
+            <a href="https://careers.lululemon.com/" target="_blank" rel="noopener noreferrer">View official jobs</a>
+        </div>
+        ${matches.length ? matches.map(role => `
+            <article class="career-result">
+                <div>
+                    <h2>${escapeHtml(role.title)}</h2>
+                    <p class="career-meta">${escapeHtml(role.location)} · ${escapeHtml(role.businessUnit)} · ${escapeHtml(role.area)}</p>
+                    <p>${escapeHtml(role.description)}</p>
+                </div>
+                <a class="career-apply" href="https://careers.lululemon.com/" target="_blank"
+                   rel="noopener noreferrer" aria-label="Apply for ${escapeHtml(role.title)} on the official careers site">
+                    ${ICONS.plus || "+"} Apply
+                </a>
+            </article>
+        `).join("") : `
+            <div class="career-no-results">
+                <h2>No demonstration roles match those filters.</h2>
+                <p>Clear a filter to see the sample roles again.</p>
+            </div>
+        `}
+    `;
+}
+
 function helpPage() {
     pageTitle("Help");
     setMain(`
-        <section class="content-page">
-            <p class="eyebrow">Customer support</p>
-            <h1>How can we help?</h1>
-            <h2>Delivery</h2>
-            <p>Standard delivery is complimentary on qualifying orders over AED 500. Orders are normally delivered within 2-4 business days.</p>
-            <h2>Returns</h2>
-            <p>Unworn items with original tags can be returned within 30 days. Final-sale items and gift cards are not eligible.</p>
-            <h2>Size guide</h2>
-            <p>Product pages include available sizes for each colour. For a more relaxed fit, consider sizing up on close-fitting styles.</p>
-            <h2>Contact</h2>
-            <p>For this course project, contact the project team rather than the real lululemon support team.</p>
-            <p><a class="text-link" href="mailto:IEMSGroup10@gmail.com">IEMSGroup10@gmail.com</a></p>
-            <p><a class="text-link" href="tel:+85257315731">(+852) 5731 5731</a></p>
-            <p>
-                <a class="text-link" href="https://www.instagram.com/lululemon/" target="_blank"
-                   rel="noopener noreferrer">lululemon on Instagram</a>
-                &nbsp;·&nbsp;
-                <a class="text-link" href="https://www.youtube.com/@lululemon" target="_blank"
-                   rel="noopener noreferrer">lululemon on YouTube</a>
-            </p>
+        <section class="help-page">
+            <img class="help-hero" src="/assets/images/official-help-hero.jpg"
+                 alt="lululemon mat and chair in a bright outdoor setting">
+            <h1>lululemon Help</h1>
+            <div class="help-cards">
+                <a href="/info/delivery" data-link>
+                    <span class="help-card-icon">${ICONS.truck}</span>
+                    <h2>Shipping &amp; Delivery</h2>
+                    <p>Where we ship and what to expect from the demonstration delivery timeline.</p>
+                </a>
+                <a href="/shop" data-link>
+                    <span class="help-card-icon">⊙</span>
+                    <h2>Sizing Help</h2>
+                    <p>Use each product page to compare colour-specific sizes and available stock.</p>
+                </a>
+                <a href="/order-status" data-link>
+                    <span class="help-card-icon">${ICONS.bag}</span>
+                    <h2>Track &amp; Manage Orders</h2>
+                    <p>Find a guest order with its order number and checkout email.</p>
+                </a>
+            </div>
+            <div class="help-contact">
+                <h2>Still need help?</h2>
+                <p>For this course project, contact the project team rather than the real lululemon support team.</p>
+                <p>
+                    <a class="text-link" href="mailto:IEMSGroup10@gmail.com">IEMSGroup10@gmail.com</a>
+                    &nbsp;·&nbsp;
+                    <a class="text-link" href="tel:+85257315731">(+852) 5731 5731</a>
+                </p>
+            </div>
         </section>
     `);
 }
@@ -3269,9 +3427,9 @@ document.addEventListener("submit", event => {
     } else if (form.id === "address-form") {
         event.preventDefault();
         saveAddress(form);
-    } else if (form.id === "review-form") {
+    } else if (form.id === "career-search-form") {
         event.preventDefault();
-        submitReview(form);
+        renderCareerResults();
     } else if (form.id === "sale-price-form" || form.id === "listing-price-form") {
         event.preventDefault();
         const data = new FormData(form);

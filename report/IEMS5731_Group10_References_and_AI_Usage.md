@@ -17,9 +17,9 @@
 | Spring Security | 6.3.4 | Apache-2.0 | Stateless JWT authentication, role checks and JSON 401/403 responses. |
 | Spring Data JPA | 3.3.5 | Apache-2.0 | Repository abstraction and transactional persistence. |
 | Hibernate ORM | 6.5.3.Final | LGPL-2.1-or-later | JPA implementation and object-relational mapping. |
-| Hibernate Validator | 8.0.1.Final | Apache-2.0 | Bean Validation for account, address, review and checkout requests. |
+| Hibernate Validator | 8.0.1.Final | Apache-2.0 | Bean Validation for account, address and checkout requests. |
 | HikariCP | 5.1.0 | Apache-2.0 | JDBC connection pool. |
-| H2 Database Engine | 2.2.224 | MPL-2.0 or EPL-1.0 | Local file database used for products, accounts, carts, reviews and orders. |
+| H2 Database Engine | 2.2.224 | MPL-2.0 or EPL-1.0 | Local file database used for products, accounts, carts and orders. |
 | JJWT | 0.12.6 | Apache-2.0 | Creation and verification of signed bearer tokens. |
 | Jakarta Mail / Eclipse Angus Mail | 2.0.3 | EPL-2.0 or GPL-2.0 with Classpath Exception | Optional SMTP delivery for the course-demo verification code. |
 | Embedded Apache Tomcat | 10.1.31 | Apache-2.0 | Servlet container used by Spring Boot. |
@@ -70,7 +70,7 @@ Group 10 used generative AI as a coding, review and documentation assistant. The
 
 | AI tool | Date / version | How it was used | Verification and human control |
 | --- | --- | --- | --- |
-| OpenAI Codex (GPT-5) | 6 December 2026 | Requirements analysis; Java/Spring Security development; live official-site comparison; responsive storefront redesign; catalogue, filter, colour, SKU, bag and checkout work; payment and anti-phishing simulation; automated tests; browser QA; screenshots, report assembly and release packaging. | Reviewed against the running application and checked with 28 passing tests, browser walkthroughs at multiple viewport sizes, screenshot inspection and manual comparison with the official UAE site. |
+| OpenAI Codex (GPT-5) | 6 December 2026 | Requirements analysis; Java/Spring Security development; live official-site comparison; responsive storefront redesign; catalogue, filter, colour, SKU, bag and checkout work; payment and anti-phishing simulation; automated tests; browser QA; screenshots, report assembly and release packaging. | Reviewed against the running application and checked with 27 passing tests, browser walkthroughs at multiple viewport sizes, screenshot inspection and manual comparison with the official UAE site. |
 | Anthropic Claude Code | 2.1.332; 5-6 December 2026 | Independent read-only review of official-site UI parity, the product-to-bag-to-checkout flow, guest-checkout state, form validation and related regression risks. | Suggestions were reproduced against the code or running site before use. Incorrect or unsupported recommendations were rejected; final edits and verification were performed in the main Codex session. |
 | DeepSeek Harness / DeepSeek model agents | 6 December 2026 | Parallel attempts to inspect the official page and the local visual implementation. | No unreviewed generated code was adopted. The main Codex session independently derived and verified the final changes from browser and source evidence. |
 

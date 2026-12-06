@@ -142,15 +142,6 @@ export const api = {
     product(id) {
         return request(`/api/products/${encodeURIComponent(id)}`);
     },
-    reviews(productId) {
-        return request(`/api/products/${encodeURIComponent(productId)}/reviews`);
-    },
-    createReview(productId, payload) {
-        return request(`/api/account/products/${encodeURIComponent(productId)}/reviews`, {
-            method: "POST",
-            body: JSON.stringify(payload)
-        });
-    },
     filters(params = {}) {
         return request(`/api/filters?${toQuery(params)}`);
     },

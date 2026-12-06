@@ -1,8 +1,8 @@
 # Feature Gap and Reference Map
 
 The storefront now covers catalog browsing, multi-value filtering, search, product variants, member
-authentication, persistent wish lists, saved addresses, reviews, stock-aware checkout, member order
-history, guest order lookup, responsive navigation, and mobile layout.
+authentication, persistent wish lists, saved addresses, stock-aware checkout, member order history,
+guest order lookup, responsive navigation, FAQ-style help pages and a searchable careers demonstration.
 
 The following table distinguishes implemented functionality from deliberate remaining scope.
 
@@ -13,7 +13,7 @@ The following table distinguishes implemented functionality from deliberate rema
 | Persistent member wish list | Implemented | Member/product uniqueness, server API, guest-to-member migration | `java-commerce/mall` |
 | Saved delivery addresses | Implemented | CRUD API, one-default-address invariant, pessimistic locking | `java-commerce/mall` |
 | Member order history and isolation | Implemented | Orders linked by member ID and queried only for the authenticated member | `java-commerce/mall` |
-| Reviews and verified purchase | Implemented | 1-5 rating, title/body, average/count, duplicate guard, confirmed-order check | `ecommerce-spring-reactjs`, `litemall` |
+| Customer reviews and ratings | Deliberately omitted | The official UAE product pages expose no public customer-review module, so the replica omits the surface | Official-site comparison |
 | Multi-select filters | Implemented | Repeated query keys; OR within a type, AND across categories | `mall-app-web` |
 | Transactional inventory | Implemented | Complete simulated size matrix, deterministic stock levels, per-size availability, conditional atomic decrement, 409 conflict and rollback | `java-commerce/mall` |
 | Campaign pricing | Implemented | Configurable campaign name and percentage; regular and discounted prices flow through cart and orders | `java-commerce/mall` |
@@ -32,9 +32,8 @@ The following table distinguishes implemented functionality from deliberate rema
 
 1. Spring Security 6 registration and login.
 2. Persistent wish list, delivery address, and member order history.
-3. Product reviews with rating summary and verified-purchase detection.
-4. Transactional stock validation and decrement.
-5. OR/AND multi-value filtering for category, colour, size, and activity.
+3. Transactional stock validation and decrement.
+4. OR/AND multi-value filtering for category, colour, size, and activity.
 
 ### Priority 1: remaining high-value shopping flow
 
@@ -47,7 +46,6 @@ The following table distinguishes implemented functionality from deliberate rema
 
 10. Add an admin dashboard for products, inventory, and orders.
 11. Add a payment-provider abstraction and sandbox callback.
-12. Add review-photo upload and moderation.
 
 ## Exact local references
 
@@ -113,6 +111,6 @@ Spring Boot
   +-- optional admin endpoints
 ```
 
-Adding the priority-0 items is enough to make the app substantially more complete without introducing MySQL, Redis, Elasticsearch, RabbitMQ, or a second frontend build system. For a four-person course project, splitting work by authentication/account, reviews, inventory/order state, and frontend/admin would be practical.
+Adding the priority-0 items is enough to make the app substantially more complete without introducing MySQL, Redis, Elasticsearch, RabbitMQ, or a second frontend build system. For a four-person course project, splitting work by authentication/account, information-page UI, inventory/order state, and frontend/admin would be practical.
 
 No lululemon clone repository found in the GitHub search declared a reusable licence. The current implementation therefore remains independent and uses only the product dataset as content input.

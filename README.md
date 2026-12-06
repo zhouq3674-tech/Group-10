@@ -48,7 +48,6 @@ requires Java and can be started from `group10/backend` with `./mvnw spring-boot
 - Single-use email verification codes before member registration, with guest checkout available without an account
 - Member wish list with automatic migration of guest browser favourites after login
 - Member delivery addresses with add, edit, default-address selection, and delete support
-- Product reviews with 1-5 ratings, average score, review count, duplicate protection, and verified-purchase markers
 - Transactional stock reservation that prevents negative inventory and rolls back the complete order on conflict
 - Delivery threshold progress and free-shipping calculation
 - Two-step Delivery/Payment checkout with guest checkout, member/default-address prefill, and persistent order records
@@ -143,10 +142,10 @@ cd group10/backend
 ./mvnw test
 ```
 
-The 28-test integration suite verifies catalog import, exact filter labels and counts, multi-value filtering, authentication and token
-rejection, member wish lists, delivery addresses, member order isolation, review rules, verified
-purchases, promotion and regular pricing modes, colour-specific image data, stock decrementing,
-insufficient-stock rollback, email verification, guest checkout, and order lookup.
+The 27-test integration suite verifies catalog import, exact filter labels and counts, multi-value filtering,
+authentication and token rejection, member wish lists, delivery addresses, member order isolation,
+promotion and regular pricing modes, colour-specific image data, stock decrementing, insufficient-stock
+rollback, email verification, guest checkout, and order lookup.
 
 ## Package for Blackboard
 
@@ -172,12 +171,11 @@ group10/
 ```
 
 The backend serves the frontend and exposes REST endpoints under `/api`. Product, variant, member,
-wish-list, address, review, cart, order, and order-line records are stored with JPA. The frontend is a
+wish-list, address, cart, order, and order-line records are stored with JPA. The frontend is a
 small history-API application, so navigation remains fast without requiring a separate Node build.
 
 Security uses Spring Security 6 with a stateless JWT filter. Public catalog, guest cart, guest checkout,
-guest order lookup, and public review reads remain available; `/api/account/**` requires a valid
-`CUSTOMER` token.
+and guest order lookup remain available; `/api/account/**` requires a valid `CUSTOMER` token.
 
 The payment screen is a classroom simulation only. It does not collect card numbers, connect to a payment
 provider, or perform a financial transaction. The QR destination advances through a simulated delivery

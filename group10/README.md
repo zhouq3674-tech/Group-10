@@ -40,7 +40,7 @@ cd backend
 ./mvnw test
 ```
 
-The 28 automated tests include guest checkout, stock validation, email-verified registration and order
+The 27 automated tests include guest checkout, stock validation, email-verified registration and order
 lookup. For the presentation flow, continue as a guest or sign in, complete the Delivery and Payment
 steps, then choose the simulated Alipay or WeChat option and scan the QR code on a phone. The QR page
 shows Payment success, advances through five delivery stages, then displays a phone-style

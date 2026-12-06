@@ -208,7 +208,8 @@ class AccountApiTest {
         ProductVariant variant = product.getVariants().stream()
                 .filter(ProductVariant::isSellable).findFirst().orElseThrow();
         // Keep enough stock so repeated checkouts here don't depend on the seeded low-stock value.
-        jdbcTemplate.update("update product_variant set stock_quantity = 100 where option_code = ?",
+        jdbcTemplate.update("update product_variant set stock_quantity = 100, "
+                        + "stock_status = 'inStock' where option_code = ?",
                 variant.getOptionCode());
         String cartId = "acct-cart-" + UUID.randomUUID();
         mockMvc.perform(post("/api/cart/{cartId}/items", cartId)

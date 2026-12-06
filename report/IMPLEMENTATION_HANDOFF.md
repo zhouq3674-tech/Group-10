@@ -38,7 +38,7 @@ GitHub 个人仓库没有一条可以重复使用、让所有点击者自动获�
 | 成员 | Report 直接责任 | Presentation 直接责任 |
 | --- | --- | --- |
 | Member 1（姓名待填） | Features A：Catalog、Search、Filter、Colour、Size、Product SKU，以及图片、颜色标签和商品匹配 | Feature A + Hardest Feature: image/filter/product matching |
-| Member 2（姓名待填） | Features B：Account、Email Verification、JWT、Security、Wishlist、Address、Reviews 和 Order History | Introduction + Complete Feature List + Architecture/Security |
+| Member 2（姓名待填） | Features B：Account、Email Verification、JWT、Security、Wishlist、Address 和 Order History | Introduction + Complete Feature List + Architecture/Security |
 | Member 3（姓名待填） | Features C：Promotion、Cart、Inventory、Checkout、Payment、Tracking 和 Anti-phishing | Feature C + Closing |
 | **周琦** | **Part 1 Target Websites；Part 2 UI Pairs（所有页面截图和 caption）** | **Demo 视频（Compare and Contrast）** |
 
@@ -50,7 +50,7 @@ References、GenAI Declaration 和 Signed VeriGuide Receipt 不计入工作量�
 
 <https://www.lululemon.me/en-ae/c/on-sale>
 
-复刻范围包括首页、Women、Men、Accessories、Sale、搜索与筛选、商品详情、Quick Shop、购物袋、Checkout、账户、wishlist、地址、评论、订单历史、店铺、Help、品牌内容页，以及课堂使用的付款和反诈骗演示。
+复刻范围包括首页、Women、Men、Accessories、Sale、搜索与筛选、商品详情、Quick Shop、购物袋、Checkout、账户、wishlist、地址、订单历史、店铺、Help、品牌内容页，以及课堂使用的付款和反诈骗演示。
 
 产品资料来自固定的 UAE catalog snapshot，库存与付款是本地模拟。页面结构与核心交互可以直接对比；实时价格、促销、商品数量和库存可能和官网不同。报告中应把它解释为“固定快照”，不要写成“数据随便乱填”。
 
@@ -121,10 +121,9 @@ group10/
 | `CartItem` | 浏览器 cartId 对应的购物车行 | 指向一个 ProductVariant |
 | `CustomerOrder` | 已确认订单、价格快照、配送资料和会员归属 | 一个订单有多个 OrderLine |
 | `OrderLine` | 订单中已购买的颜色、尺码、数量和单价快照 | 属于一个 CustomerOrder |
-| `Member` | 注册用户、BCrypt 密码 hash 和角色 | 关联 wishlist、地址、评论和订单 |
+| `Member` | 注册用户、BCrypt 密码 hash 和角色 | 关联 wishlist、地址和订单 |
 | `WishlistItem` | 会员收藏 | Member + Product |
 | `DeliveryAddress` | 会员收货地址 | 属于一个 Member |
-| `Review` | 评分和评论 | 属于 Member 和 Product，可标记 verified purchase |
 
 最重要的设计是：**颜色、尺码、图片、价格和库存必须通过同一个 `optionCode` 连接**。Product 级数据用于列表和共享内容，具体可购买状态以 ProductVariant 为准。
 
@@ -203,11 +202,10 @@ WHERE option_code = selected_option_code
 
 本地 demo 默认在 UI 中显示验证码。真实邮件模式使用 `IEMS Group 10` 作为 sender，不冒充 lululemon，也不提交 SMTP password 到 repository。
 
-### Wishlist、地址、评论和订单
+### Wishlist、地址和订单
 
 - Wishlist 使用 Member ownership 保护；guest wishlist 在登录后迁移。
 - Address 支持新增、修改、默认地址和删除。
-- Review 支持评分、平均分、评论数量、重复提交保护和 verified purchase。
 - Order History 根据 JWT 中的 member id 查询，不能通过改 URL 读取其他会员订单。
 - Guest order lookup 使用 order number，页面不展示其他用户资料。
 
@@ -246,7 +244,7 @@ cd group10/backend
 ./mvnw test
 ```
 
-测试覆盖 catalog/filter、authentication/token rejection、wishlist、addresses、member order isolation、reviews、verified purchases、promotion pricing、colour image data、stock decrement、insufficient-stock rollback、email verification、guest checkout 和 order lookup。
+测试覆盖 catalog/filter、authentication/token rejection、wishlist、addresses、member order isolation、promotion pricing、colour image data、stock decrement、insufficient-stock rollback、email verification、guest checkout 和 order lookup。
 
 ## 报告怎么写
 
@@ -280,7 +278,7 @@ Member 1 写 catalog/search/filter/product SKU，Member 2 写 account/security�
 3. Promotion and cart
 4. Checkout and transaction
 5. Account, email verification and JWT
-6. Wishlist, address and reviews
+6. Wishlist and address
 7. Payment simulation and anti-phishing
 
 每个 feature 尽量对应一个 endpoint、class、test 或可演示 interaction。

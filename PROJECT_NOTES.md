@@ -7,8 +7,8 @@
 | Live target web application | lululemon UAE storefront |
 | High-fidelity primary layout and content | Header, mega navigation, hero, category modules, editorial sections, product cards, footer |
 | Multiple replicated pages | Home, women, men, accessories, catalog, search, product detail, bag, checkout, confirmation, sign-in/registration, account dashboard, wish list, stores, help |
-| Broad feature list | JWT authentication, persistent wish list, saved addresses, member orders, reviews, verified purchases, transactional stock, multi-select filters, sorting, search, variants, cart, totals, guest order lookup |
-| Database use | Spring Data JPA with Product, ProductVariant, Member, WishlistItem, DeliveryAddress, Review, CartItem, CustomerOrder, and OrderLine entities |
+| Broad feature list | JWT authentication, persistent wish list, saved addresses, member orders, transactional stock, multi-select filters, sorting, search, variants, cart, totals, guest order lookup, FAQ pages and a searchable careers demonstration |
+| Database use | Spring Data JPA with Product, ProductVariant, Member, WishlistItem, DeliveryAddress, CartItem, CustomerOrder, and OrderLine entities |
 | Java backend | Spring Boot 3 REST API and business services |
 | Separate source folders | `group10/backend` and `group10/frontend` |
 | UI pair screenshots | Capture original and replica at the same viewport before report submission |
@@ -27,8 +27,7 @@ Explain the authenticated checkout and atomic inventory transaction:
 6. The campaign mode applies a configurable percentage to sale-badged products and shows compare-at and discounted prices consistently through the cart and order.
 7. Checkout executes a conditional SQL update that decrements each variant only when sufficient stock remains. The order, order lines, stock changes, and cart clearing share one transaction.
 8. A stock conflict returns JSON 409 and rolls back every earlier decrement; inventory can never become negative.
-9. A confirmed member order is used when reviewing the product, so the response can mark the review as a verified purchase.
-10. The confirmation page retrieves the immutable order record by order number, and the account dashboard lists only that member's orders.
+9. The confirmation page retrieves the immutable order record by order number, and the account dashboard lists only that member's orders.
 
 This feature is strong for assessment because it demonstrates schema design, authentication, transaction
 boundaries, concurrency control, validation, error mapping, and front-end/back-end coordination.
@@ -40,9 +39,10 @@ boundaries, concurrency control, validation, error mapping, and front-end/back-e
 3. Register/sign in, save a default address, open a product, choose a size, add it to the bag, and save the product.
 4. Change quantity so it exceeds available stock, attempt checkout, and show the 409 message and rollback behaviour.
 5. Reduce the quantity, complete checkout, show the generated order number, and open the member order history.
-6. Open the product review section and explain the rating summary, duplicate guard, and verified-purchase logic.
-7. Switch to a narrow viewport and show the mobile menu and two-column product grid.
-8. Explain JWT authentication and the atomic inventory transaction as the selected technical challenge.
+6. Open Careers, run a keyword and business-unit search, and open one Apply link to the official careers site.
+7. Open Help, Returns, Sustainability, Inclusion and Privacy to demonstrate the redesigned information-page structures.
+8. Switch to a narrow viewport and show the mobile menu, product grid, Quick Shop and Back navigation.
+9. Explain JWT authentication and the atomic inventory transaction as the selected technical challenge.
 
 ## Before final submission
 
