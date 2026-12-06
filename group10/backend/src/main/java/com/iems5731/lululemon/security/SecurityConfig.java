@@ -29,7 +29,7 @@ public class SecurityConfig {
         ProblemJsonWriter problems = new ProblemJsonWriter(objectMapper);
         http
                 // Stateless bearer-token API: no cookies-based session, so CSRF protection is not needed.
-                .csrf(AbstractHttpConfigurer::disable)
+                .csrf(AbstractHttpConfigurer::disable).headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
                 .logout(AbstractHttpConfigurer::disable)
