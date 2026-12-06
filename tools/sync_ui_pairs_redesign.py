@@ -53,6 +53,11 @@ REPLACEMENT_FILES = {
 }
 
 CAPTION_UPDATES = {
+    10: "CHECK: both pages use the same two-column gallery/detail hierarchy. The capture uses different products because the replica's current filtered result differs; colour, size, stock and add-to-bag behaviour were verified independently.",
+    11: "CHECK: both pages show a centered Quick Shop dialog with gallery, colour, size and Add to bag controls. The highlighted product differs because each capture starts from a different listing card.",
+    12: "CHECK: both pages show the shopping-bag drawer with item summary, quantity controls and checkout action. Product imagery differs because the capture carts contain different products.",
+    13: "CHECK: both pages use the same cart summary, quantity and checkout hierarchy. Product imagery differs because the captures contain different cart items.",
+    14: "CHECK: both pages use the same checkout split between delivery details and order summary. Product imagery differs because the captures contain different cart items.",
     26: "MATCH: the full-width help image, centered help heading and three support cards preserve the official page hierarchy.",
     27: "MATCH: the centered impact heading, full-width lifestyle image and editorial text follow the official sustainability structure.",
     28: "CHECK: the replica mirrors the official careers search fields, result list and Apply destination; vacancies are explicitly labelled as demonstration data.",
@@ -99,6 +104,7 @@ def main() -> None:
                 "Delivery-information",
                 "Content hierarchy",
                 "Policy-page",
+                "CHECK:",
             )):
                 paragraph.text = caption
                 break
